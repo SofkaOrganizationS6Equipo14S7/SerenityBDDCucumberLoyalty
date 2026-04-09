@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8"/>
+    <title>Un usuario estándar intenta actualizar su correo con un valor vacío</title>
+<link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="57x57" href="apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff"><link rel="stylesheet" href="bootstrap-icons/bootstrap-icons.css">
+<!-- JQuery -->
+<script type="text/javascript" src="scripts/jquery-3.7.1.min.js"></script><!-- Required Stylesheets -->
+<link href="bootstrap-treeview/dist/bootstrap-treeview.min.css" rel="stylesheet">
+
+<!-- Required Javascript -->
+<script src="bootstrap-treeview/dist/bootstrap-treeview.min.js"></script><!-- DataTables -->
+<link type="text/css" href="datatables/2.3.1/datatables.min.css" rel="stylesheet" />
+<script type="text/javascript" src="datatables/2.3.1/datatables.min.js"></script>
+<script type="text/javascript" src="datatables/2.3.1/time-elapsed-dhms.js"></script>
+
+<link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<script src="bootstrap/js/bootstrap.min.js"></script>
+
+
+<script>
+    jQuery.fn.dataTable.ext.type.order['time-elapsed-dhms-pre'] = function(data) {
+
+        var matches = data.match(/^(\d+(?:\.\d+)?)\s*([a-z]+)/i);
+        var multipliers = {
+            ms: 1,
+            s: 1000,
+            m: 60000,
+            h: 3600000,
+            d: 86400000
+        };
+
+        if (matches) {
+            var multiplier = multipliers[matches[2].toLowerCase()];
+            return parseFloat(matches[1]) * multiplier;
+        } else {
+            return -1;
+        };
+    };
+</script>
+<link rel="stylesheet" href="css/core.css"/>
+<link rel="stylesheet" href="css/link.css"/>
+<link type="text/css" media="screen" href="css/screen.css" rel="Stylesheet"/>
+<!--CHART.JS-->
+<script src="chartjs/chart.js"></script>
+<script src="chartjs/chartjs-plugin-datalabels@2.0.0.min.js"></script>
+<script src="chartjs/patternomaly.min.js"></script>
+<script>
+    // Register the plugin to all charts:
+    Chart.register(ChartDataLabels);
+</script>
+<!-- JQuery-UI -->
+<link type="text/css" href="jquery-ui-1.14.1/jquery-ui.css" rel="Stylesheet" />
+<script type="text/javascript" src="jquery-ui-1.14.1/jquery-ui.js"></script><!-- DataTables -->
+<link type="text/css" href="datatables/2.3.1/datatables.min.css" rel="stylesheet" />
+<script type="text/javascript" src="datatables/2.3.1/datatables.min.js"></script>
+<script type="text/javascript" src="datatables/2.3.1/time-elapsed-dhms.js"></script>
+
+<link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<script src="bootstrap/js/bootstrap.min.js"></script>
+
+
+<script>
+    jQuery.fn.dataTable.ext.type.order['time-elapsed-dhms-pre'] = function(data) {
+
+        var matches = data.match(/^(\d+(?:\.\d+)?)\s*([a-z]+)/i);
+        var multipliers = {
+            ms: 1,
+            s: 1000,
+            m: 60000,
+            h: 3600000,
+            d: 86400000
+        };
+
+        if (matches) {
+            var multiplier = multipliers[matches[2].toLowerCase()];
+            return parseFloat(matches[1]) * multiplier;
+        } else {
+            return -1;
+        };
+    };
+</script>
+<!-- ImgPreview -->
+<script src="scripts/imgpreview.full.jquery.js" type="text/javascript"></script>
+</head>
+
+<body class="results-page">
+
+
+<div id="topheader">
+    <div id="topbanner">
+        <div id="logo"><a href="index.html"><img src="images/serenity-logo.png" border="0"/></a></div>
+        <div id="projectname-banner" style="float:right">
+            <span class="projectname">
+                <span class="projecttitle">Serenity BDD Report</span>
+                <span class="projectsubtitle"></span>
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="middlecontent">
+    <div id="contenttop">
+        <div class="middlebg">
+        <span class="breadcrumbs">
+            <a href="index.html" class="breadcrumbs">Home</a>
+
+ <!-- inflection.of(breadcrumb.displayName).asATitle()-->
+            > <a href="#">
+            Actualizaci&oacute;n del perfil propio (HU-04)
+        </a>
+        >
+            Un usuario est&aacute;ndar intenta actualizar su correo con un valor vac&iacute;o
+        </span>
+        </div>
+        <div class="rightbg"></div>
+    </div>
+
+    <div class="clr"></div>
+
+    <!--/* starts second table*/-->
+<div>
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="active">
+            <a href="#"><i class="bi bi-journal-check"></i> Overall Test Results</a>
+        </li>
+        <li >
+            <a href="capabilities.html"><i class="bi bi-journal-text"></i> Requirements</a>
+        </li>
+        <li >
+            <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
+        </li>
+    </ul>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 09-04-2026 05:26</span>
+    <br style="clear:left"/>
+</div>
+    <div class="clr"></div>
+
+
+    <div id="contentbody">
+        <div class="titlebar">
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td>
+                                <div>
+                                    <h3 class="discreet-story-header">
+                                        <i class="fs-2 bi bi-chat-left-quote title-icon"></i>
+                                        <span class="story-header-title">Actualización Del Perfil Propio (HU-04) </span>
+                                    </h3>
+
+                                </div>
+
+                        </td>
+                        <td valign="top">
+                            <p class="tag">
+                                    <span class="badge example-tag tag-badge" style="background:default;">
+                                    <i class="bi bi-tag-fill"></i>&nbsp;
+                                        <a class="tagLink" style="background:default;"
+                                           href="9891c6f2b08f673ab3e1a3d7558262bd8e36e39e488853ddf7d9fc9a3892f0df.html">TC-005-B
+                                        </a>
+                                </span>
+                                    <span class="badge example-tag tag-badge" style="background:default;">
+                                    <i class="bi bi-tag-fill"></i>&nbsp;
+                                        <a class="tagLink" style="background:default;"
+                                           href="4604a84a2d3d4e2f9d55cb5083ed90fa046e71f936b562830b19be1603db9927.html">Profile
+                                        </a>
+                                </span>
+                                    <span class="badge example-tag tag-badge" style="background:default;">
+                                    <i class="bi bi-tag-fill"></i>&nbsp;
+                                        <a class="tagLink" style="background:default;"
+                                           href="6c5512236937b92cd7a296b24edb966c2bd94be46b8910f8b129a42d6150eb25.html">1 To 10 Seconds
+                                              (Duration)
+                                        </a>
+                                </span>
+                                    <span class="badge example-tag tag-badge" style="background:default;">
+                                    <i class="bi bi-tag-fill"></i>&nbsp;
+                                        <a class="tagLink" style="background:default;"
+                                           href="abcfca2f02fb167fa8415a91b27aba35b87aa0769aa33566d29ae1c3031ade98.html">Medio
+                                        </a>
+                                </span>
+                                    <span class="badge example-tag tag-badge" style="background:default;">
+                                    <i class="bi bi-tag-fill"></i>&nbsp;
+                                        <a class="tagLink" style="background:default;"
+                                           href="b22c0b4bbdcffdcf540dc0ff0b5be6b2d245d880c41b7fad22a78f6a9e740494.html">HU-04
+                                        </a>
+                                </span>
+                                    <span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span>
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td colspan="2" class="test-title-bar">
+                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon fa-2x' title='SUCCESS'></i></a></span>
+                            <span class="test-case-title">
+                                <span class="success-color">
+                                    Un usuario est&aacute;ndar intenta actualizar su correo con un valor vac&iacute;o
+                                        <span class="related-issue-title"></span>
+                                </span>
+                            </span>
+
+
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+
+            <!-- CAST MEMBERS -->
+            <div>&nbsp;</div>
+            <div>
+                <h3 class="discreet-story-header">
+                    <i class="fs-2 bi bi-people large-icon"></i>
+                    <span class="story-header-title">
+                        <a class="btn btn-primary" data-toggle="collapse" href="#castDetails"
+                           role="button" aria-expanded="true" aria-controls="castDetails">Cast</a>
+                    </span>
+                </h3>
+            </div>
+            <div class="collapse multi-collapse" id="castDetails">
+                <table class="cast">
+                    <tr>
+                            <td width="100%">
+                                <h4>
+                                    <i class="fs-2 bi bi-person"></i>&nbsp;
+                                    <span>
+                                        <a data-toggle="collapse" href="#abilities-el usuario estándar"
+                                           aria-expanded="false" aria-controls="abilities">el usuario estándar</a>
+                                        
+                                    </span>
+                                </h4>
+                                <div class="collapse multi-collapse" id="abilities-el usuario estándar">
+                                        <div>
+                                            <span class="cast-description">el usuario estándar can:</span>
+                                            <ul>
+                                                    <li>browse the web</li>
+                                            </ul>
+                                        </div>
+                                </div>
+                            </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        </td>
+        </tr>
+        </table>
+    </div>
+    <!-- END CAST MEMBERS -->
+
+
+</div>
+</div>
+
+<div class="clr"></div>
+
+
+<div id="beforetable"></div>
+
+
+<div id="tablecontents">
+    <div>
+        <table class="step-table">
+            <tr class="step-titles">
+                <th width="65">
+                </th>
+                <th class="step-description-column greentext">
+                    Steps
+                </th>
+
+                    <th width="150" class="greentext">Screenshots</th>
+                <th width="130" class="greentext">Outcome</th>
+                <th width="100" class="greentext"><i title="Duration" class="bi bi-stopwatch"></i></th>
+            </tr>
+            <tr class="step-table-separator">
+                <td colspan="5"></td>
+            </tr>
+
+                <tr class="test-SUCCESS">
+
+                    <td width="50" class="step-icon">
+                        <a name="0"></a>
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0')"
+                               style="display:block">
+                                <i class="bi bi-caret-right-square imgstepSection0 success-icon"
+                                   style="margin-left: 20px; float:left; padding-right:5px"></i>
+                            </a>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0')"
+                               style="display:block;">
+                                <span class="top-level-step">
+                                                Given un usuario estándar autenticado con perfil existente
+                                        </span>
+                            </a>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=0">
+                                    <img src="736f34e9694d797ea21390000051b53a60e6af03568365600071abd1efe8069e.png"
+                                         href="736f34e9694d797ea21390000051b53a60e6af03568365600071abd1efe8069e.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=25">
+                                    <img src="c2c789d911f02e26d8a1af27d18244aff4ee211c147f47f056a7899e0b48fb9c.png"
+                                         href="c2c789d911f02e26d8a1af27d18244aff4ee211c147f47f056a7899e0b48fb9c.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="top-level-step">SUCCESS</span></td>
+                    <td width="100"><span class="top-level-step">2s 944ms</span></td>
+                </tr>
+                    <tr>
+                        <td colspan="5">
+                            <table id="stepSection0" class="step-table-nested" style="display:none;">
+                <tr class="test-SUCCESS">
+
+                    <td width="70" class="step-icon">
+                        <a name="0-0"></a>
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-0')"
+                               style="display:block">
+                                <i class="bi bi-caret-right-square imgstepSection0-0 success-icon"
+                                   style="margin-left: 40px; float:left; padding-right:5px"></i>
+                            </a>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-0')"
+                               style="display:block;">
+                                <span class="nested-step">
+                                                el usuario estándar inicia sesión como admin y navega a settings
+                                        </span>
+                            </a>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=1">
+                                    <img src="736f34e9694d797ea21390000051b53a60e6af03568365600071abd1efe8069e.png"
+                                         href="736f34e9694d797ea21390000051b53a60e6af03568365600071abd1efe8069e.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=24">
+                                    <img src="c2c789d911f02e26d8a1af27d18244aff4ee211c147f47f056a7899e0b48fb9c.png"
+                                         href="c2c789d911f02e26d8a1af27d18244aff4ee211c147f47f056a7899e0b48fb9c.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-step">2s 914ms</span></td>
+                </tr>
+                    <tr>
+                        <td colspan="5">
+                            <table id="stepSection0-0" class="step-table-nested" style="display:none;">
+                <tr class="test-SUCCESS">
+
+                    <td width="90" class="step-icon">
+                        <a name="0-0-0"></a>
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-0-0')"
+                               style="display:block">
+                                <i class="bi bi-caret-right-square imgstepSection0-0-0 success-icon"
+                                   style="margin-left: 60px; float:left; padding-right:5px"></i>
+                            </a>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-0-0')"
+                               style="display:block;">
+                                <span class="nested-step">
+                                                el usuario estándar abre la aplicación en http://localhost:3000
+                                        </span>
+                            </a>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=2">
+                                    <img src="736f34e9694d797ea21390000051b53a60e6af03568365600071abd1efe8069e.png"
+                                         href="736f34e9694d797ea21390000051b53a60e6af03568365600071abd1efe8069e.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=5">
+                                    <img src="9de22140bb93810114796dd4ee3960423f18c2faebe3ff156f608094ba2e25a5.png"
+                                         href="9de22140bb93810114796dd4ee3960423f18c2faebe3ff156f608094ba2e25a5.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-step">343ms</span></td>
+                </tr>
+                    <tr>
+                        <td colspan="5">
+                            <table id="stepSection0-0-0" class="step-table-nested" style="display:none;">
+                <tr class="test-SUCCESS">
+
+                    <td width="110" class="step-icon">
+                        <a name="0-0-0-0"></a>
+                            <span style="margin-left: 80px;"
+                                  class="nested-group-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="nested-group-step">
+                                                el usuario estándar opens the browser at http://localhost:3000
+                                        </span>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=3">
+                                    <img src="736f34e9694d797ea21390000051b53a60e6af03568365600071abd1efe8069e.png"
+                                         href="736f34e9694d797ea21390000051b53a60e6af03568365600071abd1efe8069e.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=4">
+                                    <img src="9de22140bb93810114796dd4ee3960423f18c2faebe3ff156f608094ba2e25a5.png"
+                                         href="9de22140bb93810114796dd4ee3960423f18c2faebe3ff156f608094ba2e25a5.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-group-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-group-step">301ms</span></td>
+                </tr>
+
+                            </table>
+                        </td>
+                    </tr>
+                <tr class="test-SUCCESS">
+
+                    <td width="90" class="step-icon">
+                        <a name="0-0-1"></a>
+                            <span style="margin-left: 60px;"
+                                  class="nested-group-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="nested-group-step">
+                                                el usuario estándar limpia la sesión del navegador
+                                        </span>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=7">
+                                    <img src="9de22140bb93810114796dd4ee3960423f18c2faebe3ff156f608094ba2e25a5.png"
+                                         href="9de22140bb93810114796dd4ee3960423f18c2faebe3ff156f608094ba2e25a5.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=8">
+                                    <img src="0f13456d71770fe75f1cd0112f6fadbea9c028c29b7b517275618a915c5d4179.png"
+                                         href="0f13456d71770fe75f1cd0112f6fadbea9c028c29b7b517275618a915c5d4179.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-group-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-group-step">234ms</span></td>
+                </tr>
+                <tr class="test-SUCCESS">
+
+                    <td width="90" class="step-icon">
+                        <a name="0-0-2"></a>
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-0-2')"
+                               style="display:block">
+                                <i class="bi bi-caret-right-square imgstepSection0-0-2 success-icon"
+                                   style="margin-left: 60px; float:left; padding-right:5px"></i>
+                            </a>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-0-2')"
+                               style="display:block;">
+                                <span class="nested-step">
+                                                el usuario estándar abre la aplicación en http://localhost:3000
+                                        </span>
+                            </a>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=9">
+                                    <img src="0f13456d71770fe75f1cd0112f6fadbea9c028c29b7b517275618a915c5d4179.png"
+                                         href="0f13456d71770fe75f1cd0112f6fadbea9c028c29b7b517275618a915c5d4179.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=12">
+                                    <img src="ffab08d6069339c21a4c38efadcc8adc21d5cbc72fb86874942d6dfe4336c2b7.png"
+                                         href="ffab08d6069339c21a4c38efadcc8adc21d5cbc72fb86874942d6dfe4336c2b7.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-step">185ms</span></td>
+                </tr>
+                    <tr>
+                        <td colspan="5">
+                            <table id="stepSection0-0-2" class="step-table-nested" style="display:none;">
+                <tr class="test-SUCCESS">
+
+                    <td width="110" class="step-icon">
+                        <a name="0-0-2-0"></a>
+                            <span style="margin-left: 80px;"
+                                  class="nested-group-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="nested-group-step">
+                                                el usuario estándar opens the browser at http://localhost:3000
+                                        </span>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=10">
+                                    <img src="0f13456d71770fe75f1cd0112f6fadbea9c028c29b7b517275618a915c5d4179.png"
+                                         href="0f13456d71770fe75f1cd0112f6fadbea9c028c29b7b517275618a915c5d4179.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=11">
+                                    <img src="ffab08d6069339c21a4c38efadcc8adc21d5cbc72fb86874942d6dfe4336c2b7.png"
+                                         href="ffab08d6069339c21a4c38efadcc8adc21d5cbc72fb86874942d6dfe4336c2b7.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-group-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-group-step">154ms</span></td>
+                </tr>
+
+                            </table>
+                        </td>
+                    </tr>
+                <tr class="test-SUCCESS">
+
+                    <td width="90" class="step-icon">
+                        <a name="0-0-3"></a>
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-0-3')"
+                               style="display:block">
+                                <i class="bi bi-caret-right-square imgstepSection0-0-3 success-icon"
+                                   style="margin-left: 60px; float:left; padding-right:5px"></i>
+                            </a>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-0-3')"
+                               style="display:block;">
+                                <span class="nested-step">
+                                                el usuario estándar inicia sesión como admin
+                                        </span>
+                            </a>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=14">
+                                    <img src="ffab08d6069339c21a4c38efadcc8adc21d5cbc72fb86874942d6dfe4336c2b7.png"
+                                         href="ffab08d6069339c21a4c38efadcc8adc21d5cbc72fb86874942d6dfe4336c2b7.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=21">
+                                    <img src="c0797f7c22cf7577250f907a3faaedef4e32e233d74519d53273128eab50bd88.png"
+                                         href="c0797f7c22cf7577250f907a3faaedef4e32e233d74519d53273128eab50bd88.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-step">964ms</span></td>
+                </tr>
+                    <tr>
+                        <td colspan="5">
+                            <table id="stepSection0-0-3" class="step-table-nested" style="display:none;">
+                <tr class="test-SUCCESS">
+
+                    <td width="110" class="step-icon">
+                        <a name="0-0-3-0"></a>
+                            <span style="margin-left: 80px;"
+                                  class="nested-group-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="nested-group-step">
+                                                el usuario estándar enters 'admin' into campo usuario
+                                        </span>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=15">
+                                    <img src="ffab08d6069339c21a4c38efadcc8adc21d5cbc72fb86874942d6dfe4336c2b7.png"
+                                         href="ffab08d6069339c21a4c38efadcc8adc21d5cbc72fb86874942d6dfe4336c2b7.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=16">
+                                    <img src="2b55af75a58dda32c78ca754bc2975c77e9aef973e85fea7b4a023a029917dae.png"
+                                         href="2b55af75a58dda32c78ca754bc2975c77e9aef973e85fea7b4a023a029917dae.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-group-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-group-step">317ms</span></td>
+                </tr>
+                <tr class="test-SUCCESS">
+
+                    <td width="110" class="step-icon">
+                        <a name="0-0-3-1"></a>
+                            <span style="margin-left: 80px;"
+                                  class="nested-group-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="nested-group-step">
+                                                el usuario estándar enters 'admin123' into campo contraseña
+                                        </span>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=17">
+                                    <img src="2b55af75a58dda32c78ca754bc2975c77e9aef973e85fea7b4a023a029917dae.png"
+                                         href="2b55af75a58dda32c78ca754bc2975c77e9aef973e85fea7b4a023a029917dae.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=18">
+                                    <img src="dee26bada9759b9e0f0279a728cb0f694178f718faa10e6a0b992e6c1292c601.png"
+                                         href="dee26bada9759b9e0f0279a728cb0f694178f718faa10e6a0b992e6c1292c601.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-group-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-group-step">247ms</span></td>
+                </tr>
+                <tr class="test-SUCCESS">
+
+                    <td width="110" class="step-icon">
+                        <a name="0-0-3-2"></a>
+                            <span style="margin-left: 80px;"
+                                  class="nested-group-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="nested-group-step">
+                                                el usuario estándar clicks on botón Sign In
+                                        </span>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=19">
+                                    <img src="dee26bada9759b9e0f0279a728cb0f694178f718faa10e6a0b992e6c1292c601.png"
+                                         href="dee26bada9759b9e0f0279a728cb0f694178f718faa10e6a0b992e6c1292c601.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=20">
+                                    <img src="c0797f7c22cf7577250f907a3faaedef4e32e233d74519d53273128eab50bd88.png"
+                                         href="c0797f7c22cf7577250f907a3faaedef4e32e233d74519d53273128eab50bd88.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-group-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-group-step">259ms</span></td>
+                </tr>
+
+                            </table>
+                        </td>
+                    </tr>
+                <tr class="test-SUCCESS">
+
+                    <td width="90" class="step-icon">
+                        <a name="0-0-4"></a>
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-0-4')"
+                               style="display:block">
+                                <i class="bi bi-caret-right-square imgstepSection0-0-4 success-icon"
+                                   style="margin-left: 60px; float:left; padding-right:5px"></i>
+                            </a>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-0-4')"
+                               style="display:block;">
+                                <span class="nested-step">
+                                                el usuario estándar navega a la sección settings
+                                        </span>
+                            </a>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=23">
+                                    <img src="cec19854b601762ce9411ee64fce3725e3e53a1f65b5ddd6bf1119cc50bac345.png"
+                                         href="cec19854b601762ce9411ee64fce3725e3e53a1f65b5ddd6bf1119cc50bac345.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=26">
+                                    <img src="a824056aa668039892aa5aae9cd85d3fc687cdb11f89a3233130fa84a1057450.png"
+                                         href="a824056aa668039892aa5aae9cd85d3fc687cdb11f89a3233130fa84a1057450.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-step">671ms</span></td>
+                </tr>
+                    <tr>
+                        <td colspan="5">
+                            <table id="stepSection0-0-4" class="step-table-nested" style="display:none;">
+                <tr class="test-SUCCESS">
+
+                    <td width="110" class="step-icon">
+                        <a name="0-0-4-0"></a>
+                            <span style="margin-left: 80px;"
+                                  class="nested-group-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="nested-group-step">
+                                                el usuario estándar clicks on enlace navegación Settings
+                                        </span>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=24">
+                                    <img src="a03f703cd1a14918542c830198f3cc95ff4421c1b4233cb1edfdf0a4ec941579.png"
+                                         href="a03f703cd1a14918542c830198f3cc95ff4421c1b4233cb1edfdf0a4ec941579.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=25">
+                                    <img src="a824056aa668039892aa5aae9cd85d3fc687cdb11f89a3233130fa84a1057450.png"
+                                         href="a824056aa668039892aa5aae9cd85d3fc687cdb11f89a3233130fa84a1057450.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-group-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-group-step">343ms</span></td>
+                </tr>
+
+                            </table>
+                        </td>
+                    </tr>
+
+                            </table>
+                        </td>
+                    </tr>
+
+                            </table>
+                        </td>
+                    </tr>
+                <tr class="test-SUCCESS">
+
+                    <td width="50" class="step-icon">
+                        <a name="1"></a>
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection1')"
+                               style="display:block">
+                                <i class="bi bi-caret-right-square imgstepSection1 success-icon"
+                                   style="margin-left: 20px; float:left; padding-right:5px"></i>
+                            </a>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection1')"
+                               style="display:block;">
+                                <span class="top-level-step">
+                                                When actualiza su correo a ""
+                                        </span>
+                            </a>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=32">
+                                    <img src="fe82a05574512e3c5f2af313b1bcae8d352514d235489ed69721f36cf6c60462.png"
+                                         href="fe82a05574512e3c5f2af313b1bcae8d352514d235489ed69721f36cf6c60462.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=40">
+                                    <img src="2cf5c12f6993da05fbb25e70a5c346cf41f2ad5fdc4b887324f7c272b0377f9f.png"
+                                         href="2cf5c12f6993da05fbb25e70a5c346cf41f2ad5fdc4b887324f7c272b0377f9f.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="top-level-step">SUCCESS</span></td>
+                    <td width="100"><span class="top-level-step">955ms</span></td>
+                </tr>
+                    <tr>
+                        <td colspan="5">
+                            <table id="stepSection1" class="step-table-nested" style="display:none;">
+                <tr class="test-SUCCESS">
+
+                    <td width="70" class="step-icon">
+                        <a name="1-0"></a>
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection1-0')"
+                               style="display:block">
+                                <i class="bi bi-caret-right-square imgstepSection1-0 success-icon"
+                                   style="margin-left: 40px; float:left; padding-right:5px"></i>
+                            </a>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection1-0')"
+                               style="display:block;">
+                                <span class="nested-step">
+                                                el usuario estándar actualiza el perfil con email
+                                        </span>
+                            </a>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=33">
+                                    <img src="fe82a05574512e3c5f2af313b1bcae8d352514d235489ed69721f36cf6c60462.png"
+                                         href="fe82a05574512e3c5f2af313b1bcae8d352514d235489ed69721f36cf6c60462.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=39">
+                                    <img src="2cf5c12f6993da05fbb25e70a5c346cf41f2ad5fdc4b887324f7c272b0377f9f.png"
+                                         href="2cf5c12f6993da05fbb25e70a5c346cf41f2ad5fdc4b887324f7c272b0377f9f.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-step">939ms</span></td>
+                </tr>
+                    <tr>
+                        <td colspan="5">
+                            <table id="stepSection1-0" class="step-table-nested" style="display:none;">
+                <tr class="test-SUCCESS">
+
+                    <td width="90" class="step-icon">
+                        <a name="1-0-0"></a>
+                            <span style="margin-left: 60px;"
+                                  class="nested-group-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="nested-group-step">
+                                                el usuario estándar clears field campo Email perfil
+                                        </span>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=34">
+                                    <img src="fe82a05574512e3c5f2af313b1bcae8d352514d235489ed69721f36cf6c60462.png"
+                                         href="fe82a05574512e3c5f2af313b1bcae8d352514d235489ed69721f36cf6c60462.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-group-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-group-step">279ms</span></td>
+                </tr>
+                <tr class="test-SUCCESS">
+
+                    <td width="90" class="step-icon">
+                        <a name="1-0-1"></a>
+                            <span style="margin-left: 60px;"
+                                  class="nested-group-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="nested-group-step">
+                                                el usuario estándar enters '' into campo Email perfil
+                                        </span>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=35">
+                                    <img src="fe82a05574512e3c5f2af313b1bcae8d352514d235489ed69721f36cf6c60462.png"
+                                         href="fe82a05574512e3c5f2af313b1bcae8d352514d235489ed69721f36cf6c60462.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=36">
+                                    <img src="b97a6392093e53d88103dae951f3ca16e1e40786dea1baf69e5315b50ba84732.png"
+                                         href="b97a6392093e53d88103dae951f3ca16e1e40786dea1baf69e5315b50ba84732.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-group-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-group-step">256ms</span></td>
+                </tr>
+                <tr class="test-SUCCESS">
+
+                    <td width="90" class="step-icon">
+                        <a name="1-0-2"></a>
+                            <span style="margin-left: 60px;"
+                                  class="nested-group-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="nested-group-step">
+                                                el usuario estándar clicks on botón Save Changes perfil
+                                        </span>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=37">
+                                    <img src="b97a6392093e53d88103dae951f3ca16e1e40786dea1baf69e5315b50ba84732.png"
+                                         href="b97a6392093e53d88103dae951f3ca16e1e40786dea1baf69e5315b50ba84732.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=38">
+                                    <img src="2cf5c12f6993da05fbb25e70a5c346cf41f2ad5fdc4b887324f7c272b0377f9f.png"
+                                         href="2cf5c12f6993da05fbb25e70a5c346cf41f2ad5fdc4b887324f7c272b0377f9f.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-group-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-group-step">287ms</span></td>
+                </tr>
+
+                            </table>
+                        </td>
+                    </tr>
+
+                            </table>
+                        </td>
+                    </tr>
+                <tr class="test-SUCCESS">
+
+                    <td width="50" class="step-icon">
+                        <a name="2"></a>
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection2')"
+                               style="display:block">
+                                <i class="bi bi-caret-right-square imgstepSection2 success-icon"
+                                   style="margin-left: 20px; float:left; padding-right:5px"></i>
+                            </a>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection2')"
+                               style="display:block;">
+                                <span class="top-level-step">
+                                                Then el sistema informa que el correo es un dato requerido y no aplica los cambios
+                                        </span>
+                            </a>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=41">
+                                    <img src="6e6dcbded4040f38d14917ca9889e5a58fc02314a207d177d6ced666bcc7b569.png"
+                                         href="6e6dcbded4040f38d14917ca9889e5a58fc02314a207d177d6ced666bcc7b569.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=43">
+                                    <img src="de1fa18b0bed24b853cf25dea7ed8d9dbbf764ae70512f6a04a76556b2addfed.png"
+                                         href="de1fa18b0bed24b853cf25dea7ed8d9dbbf764ae70512f6a04a76556b2addfed.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="top-level-step">SUCCESS</span></td>
+                    <td width="100"><span class="top-level-step">325ms</span></td>
+                </tr>
+                    <tr>
+                        <td colspan="5">
+                            <table id="stepSection2" class="step-table-nested" style="display:none;">
+                <tr class="test-SUCCESS">
+
+                    <td width="70" class="step-icon">
+                        <a name="2-0"></a>
+                            <span style="margin-left: 40px;"
+                                  class="nested-group-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="nested-group-step">
+                                                el usuario estándar should see título Settings that is displayed
+                                        </span>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+
+                                <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267_screenshots.html?screenshot=42">
+                                    <img src="6e6dcbded4040f38d14917ca9889e5a58fc02314a207d177d6ced666bcc7b569.png"
+                                         href="6e6dcbded4040f38d14917ca9889e5a58fc02314a207d177d6ced666bcc7b569.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-group-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-group-step">169ms</span></td>
+                </tr>
+
+                            </table>
+                        </td>
+                    </tr>
+            <tr class="test-SUCCESS">
+                    <td colspan="3"></td>
+                <td width="130"><span class="top-level-step"><em>SUCCESS</em></span></td>
+                <td width="100"><span class="top-level-step"><em>4.23s</em></span></td>
+            </tr>
+
+        </table>
+    </div>
+</div>
+
+<div id="beforefooter"></div>
+
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-sm-12">
+            <span class="version">Serenity BDD version 5.3.3</span>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    function toggleDiv(divId) {
+        $("#" + divId).toggle();
+        var $icon = $(".img" + divId);
+        $icon.toggleClass("bi-caret-right-square");
+        $icon.toggleClass("bi-caret-down-square");
+    }
+</script>
+
+
+<script type="text/javascript">
+    //<![CDATA[
+
+    $(document).ready(function () {
+        $('img.screenshot').imgPreview({
+            imgCSS: {
+                width: '500px'
+            },
+            distanceFromCursor: {top: 10, left: -200}
+        });
+    });
+
+    //]]>
+</script>
+<div id="imgPreviewContainer" style="position: absolute; top: 612px; left: 355px; display: none; " class=""><img
+            src="" style="display: none; "></div>
+<div id="imgPreviewContainer2" style="position: absolute; top: 925px; left: 320px; display: none; " class="">
+    <img style="width: 200px; display: none; " src=""></div>
+<div id="imgPreviewWithStyles" style="position: absolute; top: 1272px; left: 321px; display: none; " class="">
+    <img style="height: 200px; opacity: 1; display: none; " src=""></div>
+<div id="imgPreviewWithStyles2" style="display: none; position: absolute; "><img style="height: 200px; "></div>
+<div id="imgPreviewWithStyles3" style="display: none; position: absolute; "><img style="height: 200px; "></div>
+
+</div>
+</body>
+</html>

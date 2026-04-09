@@ -1,0 +1,575 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>Screenshots</title>
+
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="57x57" href="apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff"><link rel="stylesheet" href="bootstrap-icons/bootstrap-icons.css">
+<!-- JQuery -->
+<script type="text/javascript" src="scripts/jquery-3.7.1.min.js"></script><!-- Required Stylesheets -->
+<link href="bootstrap-treeview/dist/bootstrap-treeview.min.css" rel="stylesheet">
+
+<!-- Required Javascript -->
+<script src="bootstrap-treeview/dist/bootstrap-treeview.min.js"></script><!-- DataTables -->
+<link type="text/css" href="datatables/2.3.1/datatables.min.css" rel="stylesheet" />
+<script type="text/javascript" src="datatables/2.3.1/datatables.min.js"></script>
+<script type="text/javascript" src="datatables/2.3.1/time-elapsed-dhms.js"></script>
+
+<link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<script src="bootstrap/js/bootstrap.min.js"></script>
+
+
+<script>
+    jQuery.fn.dataTable.ext.type.order['time-elapsed-dhms-pre'] = function(data) {
+
+        var matches = data.match(/^(\d+(?:\.\d+)?)\s*([a-z]+)/i);
+        var multipliers = {
+            ms: 1,
+            s: 1000,
+            m: 60000,
+            h: 3600000,
+            d: 86400000
+        };
+
+        if (matches) {
+            var multiplier = multipliers[matches[2].toLowerCase()];
+            return parseFloat(matches[1]) * multiplier;
+        } else {
+            return -1;
+        };
+    };
+</script>
+<link rel="stylesheet" href="css/core.css"/>
+<link rel="stylesheet" href="css/link.css"/>
+<link type="text/css" media="screen" href="css/screen.css" rel="Stylesheet"/>
+<!--CHART.JS-->
+<script src="chartjs/chart.js"></script>
+<script src="chartjs/chartjs-plugin-datalabels@2.0.0.min.js"></script>
+<script src="chartjs/patternomaly.min.js"></script>
+<script>
+    // Register the plugin to all charts:
+    Chart.register(ChartDataLabels);
+</script>
+
+    <!-- Swiper.js local styles and script -->
+    <link rel="stylesheet" href="swiper/swiper-bundle.min.css" />
+    <script src="swiper/swiper-bundle.min.js"></script>
+
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const startIndex = parseInt(urlParams.get("screenshot")) || 0;
+
+            new Swiper('.swiper', {
+                initialSlide: startIndex,
+                effect: 'fade',
+                speed: 200,
+                pagination: {
+                    el: ".swiper-pagination",
+                    clickable: true,
+                    renderBullet: function (index, className) {
+                        return '<span class="' + className + '">' + (index + 1) + "</span>";
+                    },
+                    dynamicBullets: true,
+                    dynamicMainBullets: 3  // Shows 3 main bullets + 2 smaller ones on sides
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev'
+                },
+                keyboard: {
+                    enabled: true,
+                    onlyInViewport: true
+                }
+            });
+        });
+    </script>
+
+    <style>
+        .swiper {
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+        .swiper-slide img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .swiper-slide img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .swiper-pagination-bullet {
+            width: 20px;
+            height: 20px;
+            text-align: center;
+            line-height: 20px;
+            font-size: 12px;
+            color: #000;
+            opacity: 1;
+            background: lightgrey;
+        }
+
+        .swiper-pagination-bullet-active {
+            color: #fff;
+            background: #007aff;
+        }
+    </style>
+</head>
+
+<body>
+<div id="topheader">
+    <div id="topbanner">
+        <div id="logo"><a href="index.html"><img src="images/serenity-logo.png" border="0"/></a></div>
+        <div id="projectname-banner" style="float:right">
+            <span class="projectname">
+                <span class="projecttitle">Serenity BDD Report</span>
+                <span class="projectsubtitle"></span>
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="middlecontent">
+    <div id="contenttop">
+        <div class="middlebg">
+            <span class="breadcrumbs">
+                <a href="index.html">Home</a>
+                > <span class="truncate-40"><a
+                    href="35711d1b15ad869719958a9953f5a69303704bebbd0306eb6de59eb7643dcddd.html">User Update</a></span>
+                > <span class="truncate-60"><a
+                    href="a3e77de737877f159b77f5d4df09a075fb9bcd22be111723fe5422cb24913923.html">Un actor autorizado actualiza nombre y correo de un usuario </a></span>
+                > Screenshots
+            </span>
+        </div>
+        <div class="rightbg"></div>
+    </div>
+
+    <div class="clr"></div>
+
+    <!--/* starts second table*/-->
+<div>
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="active">
+            <a href="#"><i class="bi bi-journal-check"></i> Overall Test Results</a>
+        </li>
+        <li >
+            <a href="capabilities.html"><i class="bi bi-journal-text"></i> Requirements</a>
+        </li>
+        <li >
+            <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
+        </li>
+    </ul>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 09-04-2026 05:27</span>
+    <br style="clear:left"/>
+</div>
+
+    <div class="clr"></div>
+
+
+    <div id="contentbody">
+        <div class="titlebar">
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td>
+                            <div>
+                                <h3 class="discreet-story-header">
+                                    <i class="fs-2 bi bi-chat-left-quote large-icon"></i>
+                                    <span class="story-header-title">Actualización De Usuarios Por Actores Autorizados (HU-03, HU-16) </span>
+                                    <span class="badge tag-badge" style="">Feature</span>
+                                </h3>
+
+                                <div class="discreet-requirement-narrative-title">
+                                Como actor autorizado del sistema de lealtad<br />
+Quiero actualizar los datos de un usuario dentro de mi ecommerce<br />
+Para mantener la información del perfil al día sin perder la vinculación con la tienda
+                                </div>
+                            </div>
+
+                        </td>
+                        <td valign="top" align="right">
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="d6c476670fb45d567b19587c058dec261da5d67e940ed6d7b349150fb4c346d4.html">User-Update
+                                </a>
+                                </span>
+                            </p>
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="34658a1663fcf042bd7acb3325affbe4e647c8acd84d0228be2f52e1381e61b9.html">10 To 30 Seconds
+                                        (Duration)
+                                </a>
+                                </span>
+                            </p>
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="6c7cf9cb7c4ecc851a27c354bdc4e81d33947b7185de0e2634d9eceb87592bd5.html">TC-004
+                                </a>
+                                </span>
+                            </p>
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="ca2cc5db9029eecddfae0c4db1d5a4ca14249003d85a6231d53293c28875facc.html">HU-16
+                                </a>
+                                </span>
+                            </p>
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="63d3c3343250684c67c3ae035c6adb05592b6973dbafef90f144163ec6dc1805.html">HU-03
+                                </a>
+                                </span>
+                            </p>
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="7ad403d4c707bce26e1428b9d864d6b7332e7b711f8b2948f6d95c560174581b.html">Alto
+                                </a>
+                                </span>
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td colspan="2" class="test-title-bar">
+                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon fa-2x' title='SUCCESS'></i></a></span>
+                            <span class="test-case-title">
+                                <span class="success-color">Un actor autorizado actualiza nombre y correo de un usuario
+                                    <span class="related-issue-title"></span>
+                                </span>
+                            </span>
+
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="clr"></div>
+
+    <div class="story-title">
+        <h3>Scenario:</h3>
+        <div class="scenario">Given un "&lt;rol&gt;" autenticado con un usuario "&lt;usuario_objetivo&gt;" en su ecommerce<br>When actualiza el nombre a "&lt;nuevo_nombre&gt;" y el correo a "&lt;nuevo_email&gt;" de ese usuario<br>Then el perfil refleja los nuevos datos y la vinculación con la tienda permanece intacta</div>
+    </div>
+
+    <div id="beforetable"></div>
+    <div id="contenttilttle">
+    <!-- Swiper Carousel -->
+    <div class="swiper">
+        <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <img src="5685c818527fa856edea5e5e43753ed73a2db9d2cc6a36e024e556ad43c9626e.png" title=" 1: Un actor autorizado actualiza nombre y correo de un usuario ({rol=STORE_ADMIN, usuario_objetivo=usuario_estandar, nuevo_nombre=Nuevo Nombre, nuevo_email=nuevo@tiendaX.com})" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="5685c818527fa856edea5e5e43753ed73a2db9d2cc6a36e024e556ad43c9626e.png" title=" Given un &quot;STORE_ADMIN&quot; autenticado con un usuario &quot;usuario_estandar&quot; en su ecommerce" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="5685c818527fa856edea5e5e43753ed73a2db9d2cc6a36e024e556ad43c9626e.png" title=" STORE_ADMIN inicia sesi&oacute;n como store_admin y navega a users" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="5685c818527fa856edea5e5e43753ed73a2db9d2cc6a36e024e556ad43c9626e.png" title=" STORE_ADMIN abre la aplicaci&oacute;n en http://localhost:3000" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="5685c818527fa856edea5e5e43753ed73a2db9d2cc6a36e024e556ad43c9626e.png" title=" STORE_ADMIN opens the browser at http://localhost:3000" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="5685c818527fa856edea5e5e43753ed73a2db9d2cc6a36e024e556ad43c9626e.png" title=" STORE_ADMIN abre la aplicaci&oacute;n en http://localhost:3000 (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="5685c818527fa856edea5e5e43753ed73a2db9d2cc6a36e024e556ad43c9626e.png" title=" STORE_ADMIN limpia la sesi&oacute;n del navegador" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ffab08d6069339c21a4c38efadcc8adc21d5cbc72fb86874942d6dfe4336c2b7.png" title=" STORE_ADMIN limpia la sesi&oacute;n del navegador (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ffab08d6069339c21a4c38efadcc8adc21d5cbc72fb86874942d6dfe4336c2b7.png" title=" STORE_ADMIN abre la aplicaci&oacute;n en http://localhost:3000" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ffab08d6069339c21a4c38efadcc8adc21d5cbc72fb86874942d6dfe4336c2b7.png" title=" STORE_ADMIN opens the browser at http://localhost:3000" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ffab08d6069339c21a4c38efadcc8adc21d5cbc72fb86874942d6dfe4336c2b7.png" title=" STORE_ADMIN inicia sesi&oacute;n como store_admin" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ffab08d6069339c21a4c38efadcc8adc21d5cbc72fb86874942d6dfe4336c2b7.png" title=" STORE_ADMIN enters 'store_admin' into campo usuario" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ce70c6aec665845bea32df67859a0005508d5c19f0b3873ef2415af415f64572.png" title=" STORE_ADMIN enters 'store_admin' into campo usuario (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ce70c6aec665845bea32df67859a0005508d5c19f0b3873ef2415af415f64572.png" title=" STORE_ADMIN enters 'StoreAdmin123!' into campo contrase&ntilde;a" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="49bcb7868d8c54a030ab8224c1d7852a21d3e4716d4daf18f548b193330924b1.png" title=" STORE_ADMIN enters 'StoreAdmin123!' into campo contrase&ntilde;a (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="49bcb7868d8c54a030ab8224c1d7852a21d3e4716d4daf18f548b193330924b1.png" title=" STORE_ADMIN clicks on bot&oacute;n Sign In" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="2e7e18272faf11a626ccba683fe1ec086960d65446e6b5cb1415fa66d5628e6e.png" title=" STORE_ADMIN clicks on bot&oacute;n Sign In (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="2e7e18272faf11a626ccba683fe1ec086960d65446e6b5cb1415fa66d5628e6e.png" title=" STORE_ADMIN inicia sesi&oacute;n como store_admin (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e66fe057a8131e2627da5edcb36109aabde211a8f00200aabf9939d3bba6d17e.png" title=" STORE_ADMIN navega a la secci&oacute;n users" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="437127d837cf4f36c4bb796a44fa5970b24ca1b8d294dcb75129edb478cda7c1.png" title=" STORE_ADMIN clicks on enlace navegaci&oacute;n Users" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="0e070839588ee041c4a90707373f852b065fa4ab8c5cf5cbf2c0f23e73401492.png" title=" STORE_ADMIN clicks on enlace navegaci&oacute;n Users (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="0e070839588ee041c4a90707373f852b065fa4ab8c5cf5cbf2c0f23e73401492.png" title=" STORE_ADMIN navega a la secci&oacute;n users (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="cfb8c847100201defb99d829a6c0a6ec4ad0c77c87d5f3f299c035850e718817.png" title=" STORE_ADMIN inicia sesi&oacute;n como store_admin y navega a users (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="cfb8c847100201defb99d829a6c0a6ec4ad0c77c87d5f3f299c035850e718817.png" title=" Given un &quot;STORE_ADMIN&quot; autenticado con un usuario &quot;usuario_estandar&quot; en su ecommerce (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="cfb8c847100201defb99d829a6c0a6ec4ad0c77c87d5f3f299c035850e718817.png" title=" When actualiza el nombre a &quot;Nuevo Nombre&quot; y el correo a &quot;nuevo@tiendaX.com&quot; de ese usuario" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="cfb8c847100201defb99d829a6c0a6ec4ad0c77c87d5f3f299c035850e718817.png" title=" STORE_ADMIN edita el usuario store_admin con nombre=Nuevo Nombre email=nuevo@tiendaX.com" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="cfb8c847100201defb99d829a6c0a6ec4ad0c77c87d5f3f299c035850e718817.png" title=" STORE_ADMIN clicks on acciones para store_admin" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="df43c5365dc24369c86aab0f2d4aa4044f14d72232ed9cddc0e2505c1b5d009e.png" title=" STORE_ADMIN clicks on acciones para store_admin (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="bca53be317790db95812fc0e7289f63d37c312e099c449d1073abe9928651bbf.png" title=" STORE_ADMIN clicks on bot&oacute;n Edit" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ae758a097980ad21007be5d9bdc4738ed9879904439f99142204882b9be79c67.png" title=" STORE_ADMIN clicks on bot&oacute;n Edit (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="21289e59107bfafbeb15d9f70cb95165341d75a963d48c1f73fdbfe9853c4e1e.png" title=" STORE_ADMIN clears field campo Name en modal" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="fd20020142416693288819156e9b57acba9e91930e6b482b14f1c3aee07e8fd4.png" title=" STORE_ADMIN clears field campo Name en modal (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="fd20020142416693288819156e9b57acba9e91930e6b482b14f1c3aee07e8fd4.png" title=" STORE_ADMIN enters 'Nuevo Nombre' into campo Name en modal" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="7cec61a5e8b0ef4e6939e811a2bdd4e348e11c61e9c6f07abaf3b3b481434a03.png" title=" STORE_ADMIN enters 'Nuevo Nombre' into campo Name en modal (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="7cec61a5e8b0ef4e6939e811a2bdd4e348e11c61e9c6f07abaf3b3b481434a03.png" title=" STORE_ADMIN clears field campo Email en modal" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="54884866ec42d60072f6d3bef26cc2bbb802c2feb0dd3ee83480e5d111079496.png" title=" STORE_ADMIN clears field campo Email en modal (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="54884866ec42d60072f6d3bef26cc2bbb802c2feb0dd3ee83480e5d111079496.png" title=" STORE_ADMIN enters 'nuevo@tiendaX.com' into campo Email en modal" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="7b433f3621e352c278ed243f0e220a201a19ff320852fd013c78d9fcfbf19023.png" title=" STORE_ADMIN enters 'nuevo@tiendaX.com' into campo Email en modal (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="7b433f3621e352c278ed243f0e220a201a19ff320852fd013c78d9fcfbf19023.png" title=" STORE_ADMIN clicks on bot&oacute;n Save Changes en modal usuario" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="d26759ff94eb8079500b0ac1ce557047996c112cb3cadd552da282a23188bd2e.png" title=" STORE_ADMIN clicks on bot&oacute;n Save Changes en modal usuario (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="d26759ff94eb8079500b0ac1ce557047996c112cb3cadd552da282a23188bd2e.png" title=" STORE_ADMIN edita el usuario store_admin con nombre=Nuevo Nombre email=nuevo@tiendaX.com (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="d26759ff94eb8079500b0ac1ce557047996c112cb3cadd552da282a23188bd2e.png" title=" When actualiza el nombre a &quot;Nuevo Nombre&quot; y el correo a &quot;nuevo@tiendaX.com&quot; de ese usuario (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="d26759ff94eb8079500b0ac1ce557047996c112cb3cadd552da282a23188bd2e.png" title=" Then el perfil refleja los nuevos datos y la vinculaci&oacute;n con la tienda permanece intacta" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1b7f4f546efc7fd59763c98783df5825a8750710d2a6566e2e54b6cd0cd16a02.png" title=" STORE_ADMIN should see t&iacute;tulo Users that is displayed" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1b7f4f546efc7fd59763c98783df5825a8750710d2a6566e2e54b6cd0cd16a02.png" title=" Then el perfil refleja los nuevos datos y la vinculaci&oacute;n con la tienda permanece intacta (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1b7f4f546efc7fd59763c98783df5825a8750710d2a6566e2e54b6cd0cd16a02.png" title=" 1: Un actor autorizado actualiza nombre y correo de un usuario ({rol=STORE_ADMIN, usuario_objetivo=usuario_estandar, nuevo_nombre=Nuevo Nombre, nuevo_email=nuevo@tiendaX.com}) (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="60245a048f1e29395602b2eeda4e274e6c4a3002bf2c104406e7b405d22856cd.png" title=" 2: Un actor autorizado actualiza nombre y correo de un usuario ({rol=SUPER_ADMIN, usuario_objetivo=store_admin, nuevo_nombre=Admin Actualizado, nuevo_email=admin.nuevo@tiendaX.com})" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="60245a048f1e29395602b2eeda4e274e6c4a3002bf2c104406e7b405d22856cd.png" title=" Given un &quot;SUPER_ADMIN&quot; autenticado con un usuario &quot;store_admin&quot; en su ecommerce" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="60245a048f1e29395602b2eeda4e274e6c4a3002bf2c104406e7b405d22856cd.png" title=" SUPER_ADMIN inicia sesi&oacute;n como admin y navega a users" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="60245a048f1e29395602b2eeda4e274e6c4a3002bf2c104406e7b405d22856cd.png" title=" SUPER_ADMIN abre la aplicaci&oacute;n en http://localhost:3000" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="60245a048f1e29395602b2eeda4e274e6c4a3002bf2c104406e7b405d22856cd.png" title=" SUPER_ADMIN opens the browser at http://localhost:3000" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="5685c818527fa856edea5e5e43753ed73a2db9d2cc6a36e024e556ad43c9626e.png" title=" SUPER_ADMIN opens the browser at http://localhost:3000 (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="5685c818527fa856edea5e5e43753ed73a2db9d2cc6a36e024e556ad43c9626e.png" title=" SUPER_ADMIN abre la aplicaci&oacute;n en http://localhost:3000 (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="5685c818527fa856edea5e5e43753ed73a2db9d2cc6a36e024e556ad43c9626e.png" title=" SUPER_ADMIN limpia la sesi&oacute;n del navegador" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="5685c818527fa856edea5e5e43753ed73a2db9d2cc6a36e024e556ad43c9626e.png" title=" SUPER_ADMIN abre la aplicaci&oacute;n en http://localhost:3000" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="5685c818527fa856edea5e5e43753ed73a2db9d2cc6a36e024e556ad43c9626e.png" title=" SUPER_ADMIN opens the browser at http://localhost:3000" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ffab08d6069339c21a4c38efadcc8adc21d5cbc72fb86874942d6dfe4336c2b7.png" title=" SUPER_ADMIN opens the browser at http://localhost:3000 (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ffab08d6069339c21a4c38efadcc8adc21d5cbc72fb86874942d6dfe4336c2b7.png" title=" SUPER_ADMIN abre la aplicaci&oacute;n en http://localhost:3000 (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ffab08d6069339c21a4c38efadcc8adc21d5cbc72fb86874942d6dfe4336c2b7.png" title=" SUPER_ADMIN inicia sesi&oacute;n como admin" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ffab08d6069339c21a4c38efadcc8adc21d5cbc72fb86874942d6dfe4336c2b7.png" title=" SUPER_ADMIN enters 'admin' into campo usuario" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="2b55af75a58dda32c78ca754bc2975c77e9aef973e85fea7b4a023a029917dae.png" title=" SUPER_ADMIN enters 'admin' into campo usuario (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="2b55af75a58dda32c78ca754bc2975c77e9aef973e85fea7b4a023a029917dae.png" title=" SUPER_ADMIN enters 'admin123' into campo contrase&ntilde;a" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="dee26bada9759b9e0f0279a728cb0f694178f718faa10e6a0b992e6c1292c601.png" title=" SUPER_ADMIN enters 'admin123' into campo contrase&ntilde;a (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="dee26bada9759b9e0f0279a728cb0f694178f718faa10e6a0b992e6c1292c601.png" title=" SUPER_ADMIN clicks on bot&oacute;n Sign In" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1815253f3811d2edb09ff00524fb46019f92939e10972d38d5579e32849b44ab.png" title=" SUPER_ADMIN clicks on bot&oacute;n Sign In (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="bef7a82ee45907c7364776847efc32dbdeceba0653606a1073c5ab2a40280280.png" title=" SUPER_ADMIN inicia sesi&oacute;n como admin (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="9474eeb040852047a908d41301b8e73ff21427d887c452c23aef1ff7c968a96b.png" title=" SUPER_ADMIN navega a la secci&oacute;n users" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="00496eb5ca419a4cc670f0ac49d5856cd5ba98be48c08ad40466dc492e1b7100.png" title=" SUPER_ADMIN clicks on enlace navegaci&oacute;n Users" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="72d70585c0149ccf59ee0e8c6c31513221d2e703950cd80b6a37f0c0f474bce2.png" title=" SUPER_ADMIN clicks on enlace navegaci&oacute;n Users (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="72d70585c0149ccf59ee0e8c6c31513221d2e703950cd80b6a37f0c0f474bce2.png" title=" SUPER_ADMIN navega a la secci&oacute;n users (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="3491365430ab37f568b52fd82aaccbf99e75ead407993aa252766249966b0a8b.png" title=" SUPER_ADMIN inicia sesi&oacute;n como admin y navega a users (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="3491365430ab37f568b52fd82aaccbf99e75ead407993aa252766249966b0a8b.png" title=" Given un &quot;SUPER_ADMIN&quot; autenticado con un usuario &quot;store_admin&quot; en su ecommerce (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="3491365430ab37f568b52fd82aaccbf99e75ead407993aa252766249966b0a8b.png" title=" When actualiza el nombre a &quot;Admin Actualizado&quot; y el correo a &quot;admin.nuevo@tiendaX.com&quot; de ese usuario" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="3491365430ab37f568b52fd82aaccbf99e75ead407993aa252766249966b0a8b.png" title=" SUPER_ADMIN edita el usuario admin con nombre=Admin Actualizado email=admin.nuevo@tiendaX.com" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="3491365430ab37f568b52fd82aaccbf99e75ead407993aa252766249966b0a8b.png" title=" SUPER_ADMIN clicks on acciones para admin" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="86acfb0b678d63eff915e3f0730f2bbed68287bd930eaf99efd0c1beef806039.png" title=" SUPER_ADMIN clicks on acciones para admin (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="44c9016b54fa201be464e41bf60433b402cc2477ef47e383e70a42d9c8239883.png" title=" SUPER_ADMIN clicks on bot&oacute;n Edit" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="3fd02faee8ad915355f0ecbfc9597ac0cff293f6d758d737b866fa5a40546909.png" title=" SUPER_ADMIN clicks on bot&oacute;n Edit (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="e75edd5b4567e3007d183f6e81aed65033ffbc444adad2f24b285bbd3b1969c3.png" title=" SUPER_ADMIN clears field campo Name en modal" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="a62e6d899fa732a98928c14fa1fa69103030dd341b29028a97302abbb25a548c.png" title=" SUPER_ADMIN clears field campo Name en modal (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="a62e6d899fa732a98928c14fa1fa69103030dd341b29028a97302abbb25a548c.png" title=" SUPER_ADMIN enters 'Admin Actualizado' into campo Name en modal" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="d579cb62cbb8003dd72789761f4cef13b3870806735be0079cbd99436fb76c67.png" title=" SUPER_ADMIN enters 'Admin Actualizado' into campo Name en modal (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="d579cb62cbb8003dd72789761f4cef13b3870806735be0079cbd99436fb76c67.png" title=" SUPER_ADMIN clears field campo Email en modal" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="25e9bef8f207010ea3fbb7115a26c52dc8b620d123c77f7786a6cfead84cd3ba.png" title=" SUPER_ADMIN clears field campo Email en modal (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="25e9bef8f207010ea3fbb7115a26c52dc8b620d123c77f7786a6cfead84cd3ba.png" title=" SUPER_ADMIN enters 'admin.nuevo@tiendaX.com' into campo Email en modal" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="11aaed025bc97beb946af6675cb337035e821bcb89041694da7c062294114c6f.png" title=" SUPER_ADMIN enters 'admin.nuevo@tiendaX.com' into campo Email en modal (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="11aaed025bc97beb946af6675cb337035e821bcb89041694da7c062294114c6f.png" title=" SUPER_ADMIN clicks on bot&oacute;n Save Changes en modal usuario" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="c2eee4ddf83749fd718c701196fe19201439ab31e79f6484980c032aa1ba40e5.png" title=" SUPER_ADMIN clicks on bot&oacute;n Save Changes en modal usuario (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="c2eee4ddf83749fd718c701196fe19201439ab31e79f6484980c032aa1ba40e5.png" title=" SUPER_ADMIN edita el usuario admin con nombre=Admin Actualizado email=admin.nuevo@tiendaX.com (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="258b56711418de89175c399d708299a5cda60c37bbcc89aaccb2d936112ecf09.png" title=" When actualiza el nombre a &quot;Admin Actualizado&quot; y el correo a &quot;admin.nuevo@tiendaX.com&quot; de ese usuario (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="258b56711418de89175c399d708299a5cda60c37bbcc89aaccb2d936112ecf09.png" title=" Then el perfil refleja los nuevos datos y la vinculaci&oacute;n con la tienda permanece intacta" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="258b56711418de89175c399d708299a5cda60c37bbcc89aaccb2d936112ecf09.png" title=" SUPER_ADMIN should see t&iacute;tulo Users that is displayed" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="258b56711418de89175c399d708299a5cda60c37bbcc89aaccb2d936112ecf09.png" title=" 2: Un actor autorizado actualiza nombre y correo de un usuario ({rol=SUPER_ADMIN, usuario_objetivo=store_admin, nuevo_nombre=Admin Actualizado, nuevo_email=admin.nuevo@tiendaX.com}) (completed): <span class='success-color'>SUCCESS</span>" width="0" />
+                </div>
+        </div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-pagination"></div>
+    </div>
+</div>
+<div id="beforefooter"></div>
+<div id="bottomfooter">
+    <span class="version">Serenity BDD version 5.3.3</span>
+</div>
+</body>
+</html>

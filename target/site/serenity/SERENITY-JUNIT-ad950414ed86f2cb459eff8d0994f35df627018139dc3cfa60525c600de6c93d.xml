@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="0" name="Gestión de claves de acceso por Super Admin (HU-05)" skipped="0" tests="3" time="15.15" timestamp="2026-04-09 05:24:37"><testcase name="Distintos actores intentan generar una clave de acceso"/></testsuite>

@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="0" name="Cierre de sesión del administrador (HU-01)" skipped="0" tests="1" time="7.44" timestamp="2026-04-09 05:26:46"><testcase name="Un administrador cierra su sesión y no puede acceder de nuevo con ella"/></testsuite>

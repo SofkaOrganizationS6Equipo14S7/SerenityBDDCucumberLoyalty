@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="0" name="Actualización del perfil propio (HU-04)" skipped="0" tests="2" time="9.97" timestamp="2026-04-09 05:26:53"><testcase name="Un usuario estándar actualiza su correo con un valor válido"/><testcase name="Un usuario estándar intenta actualizar su correo con un valor vacío"/></testsuite>

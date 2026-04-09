@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="0" name="Actualización de usuarios por actores autorizados (HU-03, HU-16)" skipped="0" tests="2" time="25.38" timestamp="2026-04-09 05:27:28"><testcase name="Un actor autorizado actualiza nombre y correo de un usuario"/></testsuite>

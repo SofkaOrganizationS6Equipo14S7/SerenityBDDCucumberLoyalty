@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8"/>
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Serenity Reports</title>
+
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="57x57" href="apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="bootstrap-icons/bootstrap-icons.css">
+<!-- JQuery -->
+<script type="text/javascript" src="scripts/jquery-3.7.1.min.js"></script><!-- Required Stylesheets -->
+<link href="bootstrap-treeview/dist/bootstrap-treeview.min.css" rel="stylesheet">
+
+<!-- Required Javascript -->
+<script src="bootstrap-treeview/dist/bootstrap-treeview.min.js"></script><!-- DataTables -->
+<link type="text/css" href="datatables/2.3.1/datatables.min.css" rel="stylesheet" />
+<script type="text/javascript" src="datatables/2.3.1/datatables.min.js"></script>
+<script type="text/javascript" src="datatables/2.3.1/time-elapsed-dhms.js"></script>
+
+<link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<script src="bootstrap/js/bootstrap.min.js"></script>
+
+
+<script>
+    jQuery.fn.dataTable.ext.type.order['time-elapsed-dhms-pre'] = function(data) {
+
+        var matches = data.match(/^(\d+(?:\.\d+)?)\s*([a-z]+)/i);
+        var multipliers = {
+            ms: 1,
+            s: 1000,
+            m: 60000,
+            h: 3600000,
+            d: 86400000
+        };
+
+        if (matches) {
+            var multiplier = multipliers[matches[2].toLowerCase()];
+            return parseFloat(matches[1]) * multiplier;
+        } else {
+            return -1;
+        };
+    };
+</script>
+<link rel="stylesheet" href="css/core.css"/>
+<link rel="stylesheet" href="css/link.css"/>
+<link type="text/css" media="screen" href="css/screen.css" rel="Stylesheet"/>
+<!--CHART.JS-->
+<script src="chartjs/chart.js"></script>
+<script src="chartjs/chartjs-plugin-datalabels@2.0.0.min.js"></script>
+<script src="chartjs/patternomaly.min.js"></script>
+<script>
+    // Register the plugin to all charts:
+    Chart.register(ChartDataLabels);
+</script>
+<!-- JQuery-UI -->
+<link type="text/css" href="jquery-ui-1.14.1/jquery-ui.css" rel="Stylesheet" />
+<script type="text/javascript" src="jquery-ui-1.14.1/jquery-ui.js"></script><!-- DataTables -->
+<link type="text/css" href="datatables/2.3.1/datatables.min.css" rel="stylesheet" />
+<script type="text/javascript" src="datatables/2.3.1/datatables.min.js"></script>
+<script type="text/javascript" src="datatables/2.3.1/time-elapsed-dhms.js"></script>
+
+<link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<script src="bootstrap/js/bootstrap.min.js"></script>
+
+
+<script>
+    jQuery.fn.dataTable.ext.type.order['time-elapsed-dhms-pre'] = function(data) {
+
+        var matches = data.match(/^(\d+(?:\.\d+)?)\s*([a-z]+)/i);
+        var multipliers = {
+            ms: 1,
+            s: 1000,
+            m: 60000,
+            h: 3600000,
+            d: 86400000
+        };
+
+        if (matches) {
+            var multiplier = multipliers[matches[2].toLowerCase()];
+            return parseFloat(matches[1]) * multiplier;
+        } else {
+            return -1;
+        };
+    };
+</script>
+
+
+
+
+    <script class="code" type="text/javascript">$(document).ready(function () {
+
+            $.fn.dataTable.ext.type.order['test-result-pre'] = function(data) {
+                // Extract the text from the hidden span (SUCCESS, FAILURE, etc.)
+                var match = data.match(/<span[^>]*style="display:none"[^>]*>(.*?)<\/span>/);
+                var result = match ? match[1].trim() : '';
+
+                // Define sort priority (failures first when ascending)
+                var order = {
+                    'FAILURE': 1,
+                    'ERROR': 2,
+                    'BROKEN': 3,
+                    'COMPROMISED': 4,
+                    'PENDING': 5,
+                    'IGNORED': 6,
+                    'SKIPPED': 7,
+                    'ABORTED': 8,
+                    'SUCCESS': 9
+                };
+
+                return order[result] || 99;
+            };
+
+            // Then modify your DataTable initialization
+            $("#scenario-results").DataTable({
+                "order": [[0, "asc"], [1, "asc"], [2, "asc"]], // Keep your default sort order
+                "language": {
+                    searchPlaceholder: "Filter",
+                    search: ""
+                },
+                columnDefs: [
+                    {
+                        targets: 4, // Started column
+                        visible: false
+                    },
+                    {
+                        type: 'time-elapsed-dhms',
+                        targets: 5 // Total Duration column (adjusted from 6 to 5)
+                    },
+                    {
+                        type: 'test-result',
+                        targets: 6 // Result column (changed from 7 to 6)
+                    }
+                ]
+            })
+            $("#manual-scenario-results").DataTable({
+                "order": [[0, "asc",], [1, "asc",]],
+                "language": {
+                    searchPlaceholder: "Filter",
+                    search: ""
+                },
+                columnDefs: [
+                    {
+                        targets: 4,
+                        visible: false
+                    },
+                ]
+            })
+
+            // Results table
+            $('#test-results-table').DataTable({
+                "order": [[0, "asc",], [3, "asc",]],
+                "pageLength": 10,
+                "lengthMenu": [[10, 25, 50, 100, 200, -1], [10, 25, 50, 100, 200, "All"]]
+            });
+
+            $('#evidence-table').DataTable({
+                searching: false,
+                paging: false,
+                info: false
+            });
+
+            $.fn.dataTable.ext.type.order['test-result-pre'] = function(data) {
+                // Extract the result type from the title attribute in the icon
+                var match = data.match(/title=['"]([^'"]+)['"]/);
+                var result = match ? match[1].trim() : '';
+
+                // Define sort priority (failures first when ascending)
+                var order = {
+                    'FAILURE': 1,
+                    'ERROR': 2,
+                    'BROKEN': 3,
+                    'COMPROMISED': 4,
+                    'PENDING': 5,
+                    'IGNORED': 6,
+                    'SKIPPED': 7,
+                    'ABORTED': 8,
+                    'SUCCESS': 9
+                };
+
+                return order[result] || 99;
+            };
+
+            $(".feature-coverage-table").DataTable({
+                searching: true,
+                paging: false,
+                info: false,
+                language: {
+                    searchPlaceholder: "Filter",
+                    search: ""
+                },
+                columnDefs: [
+                    {
+                        type: 'test-result',
+                        targets: 4  // Result column (5th column, index 4)
+                    }
+                ]
+            });
+
+            $(".feature-coverage-table-with-pagination").DataTable({
+                searching: true,
+                order: [[0, "asc",]],
+                pageLength: 10,
+                language: {
+                    searchPlaceholder: "Filter",
+                    search: ""
+                },
+            });
+        });
+    </script>
+</head>
+
+<body class="results-page">
+<div id="topheader">
+    <div id="topbanner">
+        <div id="logo"><a href="index.html"><img src="images/serenity-logo.png" border="0"/></a></div>
+        <div id="projectname-banner" style="float:right">
+            <span class="projectname">
+                <span class="projecttitle">Serenity BDD Report</span>
+                <span class="projectsubtitle"></span>
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="middlecontent">
+
+
+    <div id="contenttop">
+        <div class="middlebg">
+        <span class="breadcrumbs"><a href="index.html">Home</a>
+                    > Context 
+                > <span class="truncate-60">
+                Chrome, Windows
+            </span>
+        </span>
+        </div>
+        <div class="rightbg"></div>
+    </div>
+
+    <div class="clr"></div>
+    <!--/* starts second table*/-->
+<div>
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="active">
+            <a href="#"><i class="bi bi-journal-check"></i> Overall Test Results</a>
+        </li>
+        <li >
+            <a href="capabilities.html"><i class="bi bi-journal-text"></i> Requirements</a>
+        </li>
+        <li >
+            <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
+        </li>
+    </ul>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 09-04-2026 05:28:01</span>
+    <br style="clear:left"/>
+</div>
+    <div class="clr"></div>
+    <div id="beforetable"></div>
+    <div id="results-dashboard">
+        <div class="middlb">
+            <div class="table">
+
+                <h2><i class='bi bi-tags'></i> Context: Chrome, Windows</h2>
+                <table class='overview'>
+                    <tr>
+                        <td width="375px" valign="top">
+                            <div class="test-count-summary">
+                                <div class="test-count-title">
+                                    29 tests
+
+                                     |
+                                        <a href="59736924e81ea98f655ac8eba7cd96079d8d80131e0c4360daf32a724d0b38a0.csv" title="Download CSV"> <i class="bi bi-cloud-arrow-down"
+                                                                                        title="Download CSV"></i></a>
+
+
+                                </div>
+                            </div>
+
+                            <div>
+                                <ul class="nav nav-tabs">
+                                    <li class="active">
+                                        <a data-toggle="tab" href="#summary"><i class="bi bi-house-door"></i>
+                                            Summary</a>
+                                    </li>
+                                    <li>
+                                        <a data-toggle="tab" href="#tests"><i class="bi bi-speedometer"></i> Test
+                                            Results</a>
+                                    </li>
+                                </ul>
+
+
+                                <div class="card border">
+                                    <div class="tab-content" id="pills-tabContent">
+                                        <div id="summary" class="tab-pane fade in active">
+                                            <div class="container-fluid">
+                                                <div class="dashboard-charts row">
+                                                    <div class="col-lg-4 col-md-6 col-sm-9">
+                                                        <!-- PIE CHART -->
+                                                        <h4><i class="bi bi-pie-chart"></i> Overview</h4>
+                                                            <div class="chart-container">
+                                                                <canvas id="resultChart" height="200px"></canvas>
+                                                            </div>
+                                                    </div>
+                                                    <div class="col-lg-4 col-md-6 col-sm-9">
+                                                        <h4><i class="bi bi-check-square"></i> Test Outcomes</h4>
+                                                        <!-- Severity bar chart -->
+                                                        <div class="chart-container">
+                                                            <canvas id="severityChart" height="200px"></canvas>
+                                                        </div>
+                                                    </div>
+                                                        <div class="col-lg-4 col-md-6 col-sm-9">
+                                                            <h4><i class="bi bi-graph-up"></i> Test Performance</h4>
+
+                                                            <!-- Duration bar chart -->
+                                                            <div class="chart-container">
+                                                                <canvas id="durationChart" height="200px"></canvas>
+                                                            </div>
+                                                        </div>
+                                                </div>
+                                            </div>
+                                            <div class="container-fluid">
+                                                <div class="row">
+                                                    <div class="col-lg-4 col-md-4 col-sm-6">
+    <div>
+        <h3><i class="bi bi-speedometer2"></i> Key Statistics</h3>
+        <div>
+            <table class="table table-striped table-hover">
+                <tbody>
+                <tr scope="row">
+                    <td>
+                        <i class="bi bi-card-checklist"></i> Number of Scenarios
+                    </td>
+                    <td>18</td>
+                </tr>
+                <tr scope="row">
+                    <td>
+                        <i class="bi bi-caret-right"></i> Total Number of Test Cases
+                    </td>
+                    <td>29</td>
+                </tr>
+                <tr scope="row">
+                    <td>
+                        <i class="bi bi-flag-fill"></i> Tests Started
+                    </td>
+                    <td>abr 09, 2026 05:24:37</td>
+                </tr>
+                <tr scope="row">
+                    <td>
+                        <i class="bi bi-stop-circle"></i> Tests
+                        Finished
+                    </td>
+                    <td>abr 09, 2026 05:27:53</td>
+                </tr>
+                <tr scope="row">
+                    <td>
+                        <i class="bi bi-stopwatch"></i> Total
+                        Duration
+                    </td>
+                    <td> 3m 16s</td>
+                </tr>
+                <tr scope="row">
+                    <td>
+                        <i class="bi bi-trophy"></i> Fastest Test
+                    </td>
+                    <td>2s</td>
+                </tr>
+                <tr scope="row">
+                    <td>
+                        <i class="bi bi-skip-start"></i> Slowest
+                        Test
+                    </td>
+                    <td>14s</td>
+                </tr>
+                <tr scope="row">
+                    <td>
+                        <i class="bi bi-stopwatch"></i> Average
+                        Execution Time
+                    </td>
+                    <td>6s</td>
+                </tr>
+                <tr scope="row">
+                    <td>
+                        <i class="bi bi-stopwatch-fill"></i> Cumulative Test Time
+                        <br/><small class="text-muted">(sum of all individual test durations)</small>
+                    </td>
+                    <td> 3m 11s</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="container-fluid">
+
+                                            </div>
+                                            <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-12">
+                <h3>Tags</h3>
+                    <div class="card">
+                        <div class="card-body">
+                            <div>
+                                    <a href="6a129a41c05fdc5a47eea653a3fc16d9b7ddc83eb73f0419921b425b430346fd.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-021&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="b0f5b93c9d7618f0f0ffab909723d1fb17ab1e38dc67f96170c4fc02bb60bd3c.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> User-Management&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="384b3c264d820c3ab8fb86ce45dae25a1eb4d59307924bf746202754e11c82f1.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Discount-Config&nbsp;&nbsp;&nbsp;6
+                                    </span>
+                                    </a>
+                                    <a href="c83053545c363dda42860776e1c9b37a24ee95d9368dea287d94eab8deab51e4.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-013&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="f8898446354bd320a8f7498101e1649981f4f18a30201ff8c91fdefbe44c48b7.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-003&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="9f3f885433cd7d7317cb081b54e5f8701370a1d66abed00ae73439944654681c.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-011&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="fb3db1bf27e00611c6fae03aec450b2ed8b4dd9e96c13a5a0e76a5df580b37a8.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-001&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="36a5ecfa759190289d74d5ecca14997cf7561a36dc25471ecc8a0bc3d6f44c6b.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-017&nbsp;&nbsp;&nbsp;3
+                                    </span>
+                                    </a>
+                                    <a href="03f1ff95f477cfc770b23dc913931e1fbbc6ec4aa332bcc76009436388ebe348.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-015&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="af7047f60fbc05fb5191037300a09ffb1c131368982b883fcf5afe3cdc860fd8.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-005&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="38e16ba74040d44b5b7b6dcbcdcbea730ef7c85f79fa0dd6fe141dfbd7df6106.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Super-Admin&nbsp;&nbsp;&nbsp;2
+                                    </span>
+                                    </a>
+                                    <a href="ec605f317d76955c5ab791aefcb415103af9aba144cc1d70a547a9e5a5052a0a.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-019&nbsp;&nbsp;&nbsp;4
+                                    </span>
+                                    </a>
+                                    <a href="c3816d945e3636967af3d45d5769f9924f923fd886a924bc66486133bd6be589.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-009&nbsp;&nbsp;&nbsp;3
+                                    </span>
+                                    </a>
+                                    <a href="9891c6f2b08f673ab3e1a3d7558262bd8e36e39e488853ddf7d9fc9a3892f0df.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-005-B&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="d6c476670fb45d567b19587c058dec261da5d67e940ed6d7b349150fb4c346d4.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> User-Update&nbsp;&nbsp;&nbsp;2
+                                    </span>
+                                    </a>
+                                    <a href="4604a84a2d3d4e2f9d55cb5083ed90fa046e71f936b562830b19be1603db9927.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Profile&nbsp;&nbsp;&nbsp;2
+                                    </span>
+                                    </a>
+                                    <a href="e4c488492ebf81472402f4b5387e1ee550ac5c448d5fdba2fffb9ff3e1d4a263.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Discount-History&nbsp;&nbsp;&nbsp;7
+                                    </span>
+                                    </a>
+                                    <a href="52fa74d4c9cf435ffc957c67d5ffb126e711df2e3f0bc0ec2b2bb77743337483.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> HU-05&nbsp;&nbsp;&nbsp;3
+                                    </span>
+                                    </a>
+                                    <a href="8a14e62620a7dd1b97db790e19c33482e44f92ed4411d9450e83382d391f4e26.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> HU-13&nbsp;&nbsp;&nbsp;5
+                                    </span>
+                                    </a>
+                                    <a href="63d3c3343250684c67c3ae035c6adb05592b6973dbafef90f144163ec6dc1805.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> HU-03&nbsp;&nbsp;&nbsp;3
+                                    </span>
+                                    </a>
+                                    <a href="2a72fb205c18e295dd29f1300881ab4fef8fbb73802b737b0f70162639caff5e.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> HU-01&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="4f0e6c6aac5c1bba9603389f39687b86568e215838786b9bf6cea96b46fa99ee.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-020&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="d307a100723643874f5be09985ebf850c1790f318fa33f77f87f700e8406cd5c.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-010&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="46b1c6e2ca76447a0bf2cf3d3565cbdb063390dc18fe795a2fa19309d84365ef.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Critico&nbsp;&nbsp;&nbsp;17
+                                    </span>
+                                    </a>
+                                    <a href="e1cd51eeaa2fba02e8d127f12420fc28f8ec0468c8eb501cea2c33261f0dd344.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-014&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="5dcf6f8ec8aa4f77556786f22371789674ee8039b9050286174a8ee9fc6aaf9a.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> HU-09&nbsp;&nbsp;&nbsp;6
+                                    </span>
+                                    </a>
+                                    <a href="2c24b7b0300b5c7fa6148d5865a82c113cbd0837a0f102691dbcd471fffd1883.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-012&nbsp;&nbsp;&nbsp;4
+                                    </span>
+                                    </a>
+                                    <a href="abcfca2f02fb167fa8415a91b27aba35b87aa0769aa33566d29ae1c3031ade98.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Medio&nbsp;&nbsp;&nbsp;7
+                                    </span>
+                                    </a>
+                                    <a href="31a3f97692c34602a8249cf75c664fbf5bdf2af490e42254da5566e889843190.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-018&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="6c7cf9cb7c4ecc851a27c354bdc4e81d33947b7185de0e2634d9eceb87592bd5.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-004&nbsp;&nbsp;&nbsp;2
+                                    </span>
+                                    </a>
+                                    <a href="809af154d503726dbcfb1f8fbd06e5457545464c9b9dc46d886f9f416e956805.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-016&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="892d7b6ad30c889642f6b6e987189d6ba172a5cda446e8def04ee268cad39d6f.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Api-Keys&nbsp;&nbsp;&nbsp;3
+                                    </span>
+                                    </a>
+                                    <a href="6a8c37ab136ec700013014fc0ded6180114554db1cf47b3f901ae9a40e015273.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Audit&nbsp;&nbsp;&nbsp;5
+                                    </span>
+                                    </a>
+                                    <a href="b22c0b4bbdcffdcf540dc0ff0b5be6b2d245d880c41b7fad22a78f6a9e740494.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> HU-04&nbsp;&nbsp;&nbsp;2
+                                    </span>
+                                    </a>
+                                    <a href="ca2cc5db9029eecddfae0c4db1d5a4ca14249003d85a6231d53293c28875facc.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> HU-16&nbsp;&nbsp;&nbsp;4
+                                    </span>
+                                    </a>
+                                    <a href="e61ff0167d1662a4e5bc6b5b4a90e56e61872ec330f316508834a25df8ebaaed.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Logout&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="7e44930d2ee1010673fc5db9a6a0a086268036ec05cb14d9ef0ee12c773af516.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> HU-12&nbsp;&nbsp;&nbsp;7
+                                    </span>
+                                    </a>
+                                    <a href="7ad403d4c707bce26e1428b9d864d6b7332e7b711f8b2948f6d95c560174581b.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Alto&nbsp;&nbsp;&nbsp;5
+                                    </span>
+                                    </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                                <h5 class="card-title">Context</h5>
+                            <div>
+                                    <a href="59736924e81ea98f655ac8eba7cd96079d8d80131e0c4360daf32a724d0b38a0.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Chrome, Windows&nbsp;&nbsp;&nbsp;29
+                                    </span>
+                                    </a>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </div>
+                                            </div>
+                                        </div>
+                                        <div id="tests" class="tab-pane fade">
+                                            <div class="container-fluid">
+                                                <div class="row">
+                                                    <div class="col-sm-12">
+    <div>
+        <h3><i class="bi bi-speedometer2"></i> Key Statistics</h3>
+        <div>
+            <table class="table table-striped table-hover">
+                <tbody>
+                <tr scope="row">
+                    <td>
+                        <i class="bi bi-card-checklist"></i> Number of Scenarios
+                    </td>
+                    <td>18</td>
+                    <td>
+                        <i class="bi bi-stopwatch"></i> Total
+                        Duration
+                    </td>
+                    <td> 3m 16s</td>
+                </tr>
+                <tr scope="row">
+                    <td>
+                        <i class="bi bi-caret-right"></i> Total Number of Test Cases
+                    </td>
+                    <td>29</td>
+                    <td>
+                        <i class="bi bi-trophy"></i> Fastest Test
+                    </td>
+                    <td>2s</td>
+                </tr>
+                <tr scope="row">
+                    <td>
+                        <i class="bi bi-person"></i> Number of Manual Test Cases
+                    </td>
+                    <td>0</td>
+                    <td>
+                        <i class="bi bi-skip-start"></i> Slowest
+                        Test
+                    </td>
+                    <td>14s</td>
+                </tr>
+                <tr scope="row">
+                    <td>
+                        <i class="bi bi-flag-fill"></i> Tests Started
+                    </td>
+                    <td>abr 09, 2026 05:24:37</td>
+                    <td>
+                        <i class="bi bi-stopwatch"></i> Average
+                        Execution Time
+                    </td>
+                    <td>6s</td>
+                </tr>
+                <tr scope="row">
+                    <td>
+                        <i class="bi bi-stop-circle"></i> Tests
+                        Finished
+                    </td>
+                    <td>abr 09, 2026 05:27:53</td>
+                    <td>
+                        <i class="bi bi-stopwatch-fill"></i> Cumulative Test Time
+                        <br/><small class="text-muted">(sum of all individual test durations)</small>
+                    </td>
+                    <td> 3m 11s</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+                                                        <h3><i class="bi bi-gear"></i> Automated Scenarios</h3>
+
+                                                            <table class="scenario-result-table table" id="scenario-results" style="width:100%">
+                                                                <thead>
+                                                                <tr>
+                                                                    <th>feature</th>
+                                                                    <th class="test-name-column">Scenario</th>
+                                                                    <th>Context</th>
+                                                                    <th>Steps</th>
+                                                                    <th>Started</th>
+                                                                    <th>Total Duration</th>
+                                                                    <th>Result</th>
+                                                                </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="#">Gestión de claves de acceso por Super Admin (HU-05)</a>
+                                                                        </td>
+                                                                        <td data-order="Distintos actores intentan generar una clave de acceso">
+                                                                            <i class="bi bi-table"
+                                                                               title="Data Driven Scenario"> <a
+                                                                                        href="ad950414ed86f2cb459eff8d0994f35df627018139dc3cfa60525c600de6c93d.html">Distintos actores intentan generar una clave de acceso</a>
+                                                                                <br/>
+                                                                                    <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> 3 passing test cases
+                                                                                    <br/>
+                                                                        </td>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
+                                                                        </td>
+                                                                        <td>3</td>
+                                                                        <td data-order="1775723077">05:24:37</td>
+                                                                        <td>15s 145ms</td>
+                                                                        <td class="test-result-cell"><span style="display:none">SUCCESS</span> <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="#">Panel de auditoría del Super Admin (HU-13)</a>
+                                                                        </td>
+                                                                        <td data-order="Super Admin consulta el historial de auditoría filtrando por tipo de regla">
+                                                                                    <a href="485c9e13bd53a58c88ade7d710b1fafb7c17f1f8dfe8faca3a1fa92f3103b009.html">Super Admin consulta el historial de auditoría filtrando por tipo de regla</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
+                                                                        </td>
+                                                                        <td>3</td>
+                                                                        <td data-order="1775723093">05:24:53</td>
+                                                                        <td>5s 707ms</td>
+                                                                        <td class="test-result-cell"><span style="display:none">SUCCESS</span> <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="#">Panel de auditoría del Super Admin (HU-13)</a>
+                                                                        </td>
+                                                                        <td data-order="Distintos actores acceden al panel de auditoría">
+                                                                            <i class="bi bi-table"
+                                                                               title="Data Driven Scenario"> <a
+                                                                                        href="5df3958f0ba587e7a3b86d6a445cc529fe24937d1a0228f4b2bd602d5c741a69.html">Distintos actores acceden al panel de auditoría</a>
+                                                                                <br/>
+                                                                                    <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> 4 passing test cases
+                                                                                    <br/>
+                                                                        </td>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
+                                                                        </td>
+                                                                        <td>3</td>
+                                                                        <td data-order="1775723099">05:24:59</td>
+                                                                        <td>21s 533ms</td>
+                                                                        <td class="test-result-cell"><span style="display:none">SUCCESS</span> <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="#">Configuración de tope y prioridades de descuento (HU-09)</a>
+                                                                        </td>
+                                                                        <td data-order="Administrador configura tope positivo y prioridades únicas">
+                                                                                    <a href="a42bc48170f299471662139f6f1b997ab78a80d3f57a29466eb7b15c7d6a9230.html">Administrador configura tope positivo y prioridades únicas</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
+                                                                        </td>
+                                                                        <td>3</td>
+                                                                        <td data-order="1775723121">05:25:21</td>
+                                                                        <td>7s 198ms</td>
+                                                                        <td class="test-result-cell"><span style="display:none">SUCCESS</span> <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="#">Configuración de tope y prioridades de descuento (HU-09)</a>
+                                                                        </td>
+                                                                        <td data-order="Administrador configura el tope mínimo permitido">
+                                                                                    <a href="eafea2f413f353145417adcb890888f40174efe14c5138cd5e5d9946bdcd491b.html">Administrador configura el tope mínimo permitido</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
+                                                                        </td>
+                                                                        <td>3</td>
+                                                                        <td data-order="1775723128">05:25:28</td>
+                                                                        <td>5s 962ms</td>
+                                                                        <td class="test-result-cell"><span style="display:none">SUCCESS</span> <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="#">Configuración de tope y prioridades de descuento (HU-09)</a>
+                                                                        </td>
+                                                                        <td data-order="Combinaciones válidas e inválidas de tope y prioridades">
+                                                                            <i class="bi bi-table"
+                                                                               title="Data Driven Scenario"> <a
+                                                                                        href="94c6ef9758943870d067f355d8a0facdddc5ccf3343bf92d31af9b61cc38955b.html">Combinaciones válidas e inválidas de tope y prioridades</a>
+                                                                                <br/>
+                                                                                    <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> 4 passing test cases
+                                                                                    <br/>
+                                                                        </td>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
+                                                                        </td>
+                                                                        <td>3</td>
+                                                                        <td data-order="1775723134">05:25:34</td>
+                                                                        <td>29s 451ms</td>
+                                                                        <td class="test-result-cell"><span style="display:none">SUCCESS</span> <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="#">Historial de descuentos aplicados (HU-12)</a>
+                                                                        </td>
+                                                                        <td data-order="Usuario LOYALTY consulta el historial de descuentos de la última semana">
+                                                                                    <a href="0837056d6d7767cf252236f41c5c30ee9df9b55d8772c1c4e78966b09d3734fb.html">Usuario LOYALTY consulta el historial de descuentos de la última semana</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
+                                                                        </td>
+                                                                        <td>3</td>
+                                                                        <td data-order="1775723164">05:26:04</td>
+                                                                        <td>8s 949ms</td>
+                                                                        <td class="test-result-cell"><span style="display:none">SUCCESS</span> <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="#">Historial de descuentos aplicados (HU-12)</a>
+                                                                        </td>
+                                                                        <td data-order="Las transacciones con descuento recortado son resaltadas sin datos personales">
+                                                                                    <a href="b008b367f2793261bb220f280994c65ce9c81519de99c77712041956336da48c.html">Las transacciones con descuento recortado son resaltadas sin datos personales</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
+                                                                        </td>
+                                                                        <td>3</td>
+                                                                        <td data-order="1775723173">05:26:13</td>
+                                                                        <td>3s 538ms</td>
+                                                                        <td class="test-result-cell"><span style="display:none">SUCCESS</span> <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="#">Historial de descuentos aplicados (HU-12)</a>
+                                                                        </td>
+                                                                        <td data-order="El séptimo día de retención es incluido en el historial">
+                                                                                    <a href="c31711657cd52227af653eefccc93cc90bf3a34ad3d5816987ac5dc777f74a92.html">El séptimo día de retención es incluido en el historial</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
+                                                                        </td>
+                                                                        <td>3</td>
+                                                                        <td data-order="1775723177">05:26:17</td>
+                                                                        <td>4s 679ms</td>
+                                                                        <td class="test-result-cell"><span style="display:none">SUCCESS</span> <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="#">Historial de descuentos aplicados (HU-12)</a>
+                                                                        </td>
+                                                                        <td data-order="Registros fuera del período de retención son excluidos">
+                                                                                    <a href="c0cef1eb9ecf8b42195c4e90e69868e57afedacb9125e21036931db760b0f37f.html">Registros fuera del período de retención son excluidos</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
+                                                                        </td>
+                                                                        <td>3</td>
+                                                                        <td data-order="1775723181">05:26:21</td>
+                                                                        <td>4s 327ms</td>
+                                                                        <td class="test-result-cell"><span style="display:none">SUCCESS</span> <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="#">Historial de descuentos aplicados (HU-12)</a>
+                                                                        </td>
+                                                                        <td data-order="Distintos actores consultan el historial de descuentos">
+                                                                            <i class="bi bi-table"
+                                                                               title="Data Driven Scenario"> <a
+                                                                                        href="925c48353ebc914c960d8d95b2fca0b500e4e09f3efe9042c990bcf590f7d444.html">Distintos actores consultan el historial de descuentos</a>
+                                                                                <br/>
+                                                                                    <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> 3 passing test cases
+                                                                                    <br/>
+                                                                        </td>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
+                                                                        </td>
+                                                                        <td>3</td>
+                                                                        <td data-order="1775723186">05:26:26</td>
+                                                                        <td>18s 344ms</td>
+                                                                        <td class="test-result-cell"><span style="display:none">SUCCESS</span> <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="#">Cierre de sesión del administrador (HU-01)</a>
+                                                                        </td>
+                                                                        <td data-order="Un administrador cierra su sesión y no puede acceder de nuevo con ella">
+                                                                                    <a href="270f19956a7900194a520158e7122234b56def605ec8730f4fb72643a60a07bf.html">Un administrador cierra su sesión y no puede acceder de nuevo con ella</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
+                                                                        </td>
+                                                                        <td>3</td>
+                                                                        <td data-order="1775723206">05:26:46</td>
+                                                                        <td>7s 439ms</td>
+                                                                        <td class="test-result-cell"><span style="display:none">SUCCESS</span> <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="#">Actualización del perfil propio (HU-04)</a>
+                                                                        </td>
+                                                                        <td data-order="Un usuario estándar actualiza su correo con un valor válido">
+                                                                                    <a href="36314ec4fec95b561891f27320afdb04b685a7ec40afb36c371426b9b1e7697b.html">Un usuario estándar actualiza su correo con un valor válido</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
+                                                                        </td>
+                                                                        <td>3</td>
+                                                                        <td data-order="1775723213">05:26:53</td>
+                                                                        <td>5s 736ms</td>
+                                                                        <td class="test-result-cell"><span style="display:none">SUCCESS</span> <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="#">Actualización del perfil propio (HU-04)</a>
+                                                                        </td>
+                                                                        <td data-order="Un usuario estándar intenta actualizar su correo con un valor vacío">
+                                                                                    <a href="36b92722c6aa42b8152af1978f00bafdcf60d6a643fd1086c8a750bd45e3e267.html">Un usuario estándar intenta actualizar su correo con un valor vacío</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
+                                                                        </td>
+                                                                        <td>3</td>
+                                                                        <td data-order="1775723219">05:26:59</td>
+                                                                        <td>4s 229ms</td>
+                                                                        <td class="test-result-cell"><span style="display:none">SUCCESS</span> <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="#">Operaciones globales del Super Admin (HU-16)</a>
+                                                                        </td>
+                                                                        <td data-order="Super Admin consulta la lista global de ecommerces cuando no hay tiendas registradas">
+                                                                                    <a href="01bc9e1c1946cb7eb0f6575c8fe7266b8e791a693c4b7ef55d032ef857540013.html">Super Admin consulta la lista global de ecommerces cuando no hay tiendas registradas</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
+                                                                        </td>
+                                                                        <td>3</td>
+                                                                        <td data-order="1775723223">05:27:03</td>
+                                                                        <td>4s 294ms</td>
+                                                                        <td class="test-result-cell"><span style="display:none">SUCCESS</span> <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="#">Operaciones globales del Super Admin (HU-16)</a>
+                                                                        </td>
+                                                                        <td data-order="Super Admin ejecuta operaciones CRUD sin restricción de ecommerce">
+                                                                                    <a href="42708d4eff1c2369f4e2fc3d962fb708e6547f2f3f1a86c69f30397490897b23.html">Super Admin ejecuta operaciones CRUD sin restricción de ecommerce</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
+                                                                        </td>
+                                                                        <td>3</td>
+                                                                        <td data-order="1775723228">05:27:08</td>
+                                                                        <td>14s 312ms</td>
+                                                                        <td class="test-result-cell"><span style="display:none">SUCCESS</span> <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="#">Gestión de usuarios por STORE_ADMIN (HU-03)</a>
+                                                                        </td>
+                                                                        <td data-order="STORE_ADMIN consulta el listado de usuarios de una tienda sin usuarios">
+                                                                                    <a href="b059dce1f797139162a3e1e1d55f7063f7dc4bd888f9df2636a0528b7ac3046e.html">STORE_ADMIN consulta el listado de usuarios de una tienda sin usuarios</a>
+                                                                        </td>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
+                                                                        </td>
+                                                                        <td>3</td>
+                                                                        <td data-order="1775723242">05:27:22</td>
+                                                                        <td>5s 355ms</td>
+                                                                        <td class="test-result-cell"><span style="display:none">SUCCESS</span> <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="scenario-result SUCCESS">
+                                                                        <td>
+                                                                                <a href="#">Actualización de usuarios por actores autorizados (HU-03, HU-16)</a>
+                                                                        </td>
+                                                                        <td data-order="Un actor autorizado actualiza nombre y correo de un usuario">
+                                                                            <i class="bi bi-table"
+                                                                               title="Data Driven Scenario"> <a
+                                                                                        href="a3e77de737877f159b77f5d4df09a075fb9bcd22be111723fe5422cb24913923.html">Un actor autorizado actualiza nombre y correo de un usuario</a>
+                                                                                <br/>
+                                                                                    <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a> 2 passing test cases
+                                                                                    <br/>
+                                                                        </td>
+                                                                        <td><span class='context-icon'><i class='bi bi-browser-chrome' title='Chrome'></i> <i class='bi bi-windows' title='Windows'></i></span><span style="display:none">Chrome,windows</span>
+                                                                        </td>
+                                                                        <td>3</td>
+                                                                        <td data-order="1775723248">05:27:28</td>
+                                                                        <td>25s 383ms</td>
+                                                                        <td class="test-result-cell"><span style="display:none">SUCCESS</span> <a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                                                        </td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+
+                                                    </div>
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="col-sm-12">
+                                                        <h3><i class="bi bi-hand-index-thumb"></i> Manual Tests</h3>
+
+                                                            No manual tests were recorded
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-12">
+                <h3>Tags</h3>
+                    <div class="card">
+                        <div class="card-body">
+                            <div>
+                                    <a href="6a129a41c05fdc5a47eea653a3fc16d9b7ddc83eb73f0419921b425b430346fd.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-021&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="b0f5b93c9d7618f0f0ffab909723d1fb17ab1e38dc67f96170c4fc02bb60bd3c.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> User-Management&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="384b3c264d820c3ab8fb86ce45dae25a1eb4d59307924bf746202754e11c82f1.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Discount-Config&nbsp;&nbsp;&nbsp;6
+                                    </span>
+                                    </a>
+                                    <a href="c83053545c363dda42860776e1c9b37a24ee95d9368dea287d94eab8deab51e4.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-013&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="f8898446354bd320a8f7498101e1649981f4f18a30201ff8c91fdefbe44c48b7.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-003&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="9f3f885433cd7d7317cb081b54e5f8701370a1d66abed00ae73439944654681c.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-011&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="fb3db1bf27e00611c6fae03aec450b2ed8b4dd9e96c13a5a0e76a5df580b37a8.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-001&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="36a5ecfa759190289d74d5ecca14997cf7561a36dc25471ecc8a0bc3d6f44c6b.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-017&nbsp;&nbsp;&nbsp;3
+                                    </span>
+                                    </a>
+                                    <a href="03f1ff95f477cfc770b23dc913931e1fbbc6ec4aa332bcc76009436388ebe348.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-015&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="af7047f60fbc05fb5191037300a09ffb1c131368982b883fcf5afe3cdc860fd8.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-005&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="38e16ba74040d44b5b7b6dcbcdcbea730ef7c85f79fa0dd6fe141dfbd7df6106.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Super-Admin&nbsp;&nbsp;&nbsp;2
+                                    </span>
+                                    </a>
+                                    <a href="ec605f317d76955c5ab791aefcb415103af9aba144cc1d70a547a9e5a5052a0a.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-019&nbsp;&nbsp;&nbsp;4
+                                    </span>
+                                    </a>
+                                    <a href="c3816d945e3636967af3d45d5769f9924f923fd886a924bc66486133bd6be589.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-009&nbsp;&nbsp;&nbsp;3
+                                    </span>
+                                    </a>
+                                    <a href="9891c6f2b08f673ab3e1a3d7558262bd8e36e39e488853ddf7d9fc9a3892f0df.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-005-B&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="d6c476670fb45d567b19587c058dec261da5d67e940ed6d7b349150fb4c346d4.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> User-Update&nbsp;&nbsp;&nbsp;2
+                                    </span>
+                                    </a>
+                                    <a href="4604a84a2d3d4e2f9d55cb5083ed90fa046e71f936b562830b19be1603db9927.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Profile&nbsp;&nbsp;&nbsp;2
+                                    </span>
+                                    </a>
+                                    <a href="e4c488492ebf81472402f4b5387e1ee550ac5c448d5fdba2fffb9ff3e1d4a263.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Discount-History&nbsp;&nbsp;&nbsp;7
+                                    </span>
+                                    </a>
+                                    <a href="52fa74d4c9cf435ffc957c67d5ffb126e711df2e3f0bc0ec2b2bb77743337483.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> HU-05&nbsp;&nbsp;&nbsp;3
+                                    </span>
+                                    </a>
+                                    <a href="8a14e62620a7dd1b97db790e19c33482e44f92ed4411d9450e83382d391f4e26.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> HU-13&nbsp;&nbsp;&nbsp;5
+                                    </span>
+                                    </a>
+                                    <a href="63d3c3343250684c67c3ae035c6adb05592b6973dbafef90f144163ec6dc1805.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> HU-03&nbsp;&nbsp;&nbsp;3
+                                    </span>
+                                    </a>
+                                    <a href="2a72fb205c18e295dd29f1300881ab4fef8fbb73802b737b0f70162639caff5e.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> HU-01&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="4f0e6c6aac5c1bba9603389f39687b86568e215838786b9bf6cea96b46fa99ee.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-020&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="d307a100723643874f5be09985ebf850c1790f318fa33f77f87f700e8406cd5c.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-010&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="46b1c6e2ca76447a0bf2cf3d3565cbdb063390dc18fe795a2fa19309d84365ef.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Critico&nbsp;&nbsp;&nbsp;17
+                                    </span>
+                                    </a>
+                                    <a href="e1cd51eeaa2fba02e8d127f12420fc28f8ec0468c8eb501cea2c33261f0dd344.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-014&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="5dcf6f8ec8aa4f77556786f22371789674ee8039b9050286174a8ee9fc6aaf9a.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> HU-09&nbsp;&nbsp;&nbsp;6
+                                    </span>
+                                    </a>
+                                    <a href="2c24b7b0300b5c7fa6148d5865a82c113cbd0837a0f102691dbcd471fffd1883.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-012&nbsp;&nbsp;&nbsp;4
+                                    </span>
+                                    </a>
+                                    <a href="abcfca2f02fb167fa8415a91b27aba35b87aa0769aa33566d29ae1c3031ade98.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Medio&nbsp;&nbsp;&nbsp;7
+                                    </span>
+                                    </a>
+                                    <a href="31a3f97692c34602a8249cf75c664fbf5bdf2af490e42254da5566e889843190.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-018&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="6c7cf9cb7c4ecc851a27c354bdc4e81d33947b7185de0e2634d9eceb87592bd5.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-004&nbsp;&nbsp;&nbsp;2
+                                    </span>
+                                    </a>
+                                    <a href="809af154d503726dbcfb1f8fbd06e5457545464c9b9dc46d886f9f416e956805.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> TC-016&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="892d7b6ad30c889642f6b6e987189d6ba172a5cda446e8def04ee268cad39d6f.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Api-Keys&nbsp;&nbsp;&nbsp;3
+                                    </span>
+                                    </a>
+                                    <a href="6a8c37ab136ec700013014fc0ded6180114554db1cf47b3f901ae9a40e015273.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Audit&nbsp;&nbsp;&nbsp;5
+                                    </span>
+                                    </a>
+                                    <a href="b22c0b4bbdcffdcf540dc0ff0b5be6b2d245d880c41b7fad22a78f6a9e740494.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> HU-04&nbsp;&nbsp;&nbsp;2
+                                    </span>
+                                    </a>
+                                    <a href="ca2cc5db9029eecddfae0c4db1d5a4ca14249003d85a6231d53293c28875facc.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> HU-16&nbsp;&nbsp;&nbsp;4
+                                    </span>
+                                    </a>
+                                    <a href="e61ff0167d1662a4e5bc6b5b4a90e56e61872ec330f316508834a25df8ebaaed.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Logout&nbsp;&nbsp;&nbsp;1
+                                    </span>
+                                    </a>
+                                    <a href="7e44930d2ee1010673fc5db9a6a0a086268036ec05cb14d9ef0ee12c773af516.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> HU-12&nbsp;&nbsp;&nbsp;7
+                                    </span>
+                                    </a>
+                                    <a href="7ad403d4c707bce26e1428b9d864d6b7332e7b711f8b2948f6d95c560174581b.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Alto&nbsp;&nbsp;&nbsp;5
+                                    </span>
+                                    </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                                <h5 class="card-title">Context</h5>
+                            <div>
+                                    <a href="59736924e81ea98f655ac8eba7cd96079d8d80131e0c4360daf32a724d0b38a0.html">
+                                    <span class="tag-badge badge" style="background-color:#b0cf73; margin:1em;padding:4px;">
+                                        <i class="bi bi-tag-fill"></i> Chrome, Windows&nbsp;&nbsp;&nbsp;29
+                                    </span>
+                                    </a>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="beforefooter"></div>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-sm-12">
+            <span class="version">Serenity BDD version 5.3.3</span>
+        </div>
+    </div>
+</div>
+
+<!-- Chart data -->
+    <!-- PIE CHART -->
+    <script>
+
+        // The results pie chart
+        const outcomeChartCtx = document.getElementById('resultChart');
+
+        // Options define for display value on top of bars
+        const outcomeDetailsReports = [
+            { title: 'Passing Test Cases', link: "801016a5dfad5dadcf39ea02ed9419a3e82c3951c44404038a2bc0be950ee1b8.html" },
+            { title: 'Pending Test Cases', link: "7a730caf6eab5113f464cc7cf923943e79b33bd49fd53c379e5159626c816510.html" },
+            { title: 'Ignored Test Cases', link: "5a5fee99f974bc4a97323d8670308f5226fde5924bce7c8b25f9e130c73e3c7c.html" },
+            { title: 'Skipped Test Cases', link: "485ff8153a49d23c5253df8ae1535f4b8871caf169ffa56b82a605bd0f8797b0.html" },
+            { title: 'Aborted Test Cases',  link: "42b353ae6c69c3070b527039591b2a3a232cb3b0ff7e0ce8c316b4aad5489db6.html"},
+            { title: 'Failed Test Cases', link: "34c14e630476486c67d947ef250bed2ac5199bbef9c0ae7c796c6b0bf0017fc8.html"  },
+            { title: 'Broken Test Cases', link: "63e3fa9576b9f809306412c870cffc58a82755d212b319e6c92ad85752bf5852.html"    },
+            { title: 'Compromised Test Cases',  link: "60e074e7d5d7c937bfed8520d9e8f7d10657241896fb46a60b05f95ca4b42d45.html" },
+        ]
+        const outcomeData = {
+            labels: ['Passing Test Cases', 'Pending Test Cases', 'Ignored Test Cases', 'Skipped Test Cases', 'Aborted Test Cases', 'Failed Test Cases', 'Broken Test Cases', 'Compromised Test Cases','Undefined Test Cases'],
+            datasets: [{
+                label: 'Test Results',
+                fill: false,
+                data: [29,0,0,0,0,0,0,0],
+                backgroundColor: ['rgba(153,204,51,0.5)','rgba(165, 199, 238, 0.5)','rgba(168, 168, 168, 0.5)','rgba(238, 224, 152, 0.75)','rgba(255, 153, 102, 0.5)','rgba(255, 22, 49, 0.5)','rgba(255, 97, 8, 0.5)','rgba(255, 104, 255, 0.5)','rgba(83, 50, 168, 0.5)'],
+                borderColor: ['rgba(153,204,51,1)','rgba(165, 199, 238, 1)','rgba(168, 168, 168, 1)','rgba(238, 224, 152, 1)','rgba(255, 153, 102, 1)','rgba(255, 22, 49, 1)','rgba(255, 97, 8, 1)','rgba(255, 104, 255, 1)','rgba(83, 50, 168, 1)'],
+                borderWidth: 1,
+            }]
+        }
+        const outcomeOptions = {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'bottom'
+                },
+                // Change options for ALL labels of THIS CHART
+                datalabels: {
+                    color: '#444444',
+                    'font.weight': 'bold',
+                    formatter: (value, ctx) => {
+                        let sum = 0;
+                        let dataArr = ctx.chart.data.datasets[0].data;
+                        dataArr.map(data => {
+                            sum += data;
+                        });
+                        let percentage = (value * 100 / sum).toFixed(0) + "%";
+                        if (percentage === '0%' || percentage === 'NaN%') {
+                            return '';
+                        } else {
+                            return percentage;
+                        }
+                    },
+                },
+            }
+        }
+
+        const outcomeChart = new Chart(outcomeChartCtx, {
+            type: 'doughnut',
+            data: outcomeData,
+            options: outcomeOptions,
+            plugins: [
+                {
+                    id: 'text',
+                    beforeDraw: function (chart, a, b) {
+                        var width = chart.width,
+                            height = chart.height,
+                            ctx = chart.ctx;
+
+                        ctx.restore();
+                        var fontSize = (height / 200).toFixed(1);
+                        ctx.font = fontSize + "em sans-serif";
+                        ctx.textBaseline = "middle";
+
+                        var text = "100%"
+                        textX = 10 + Math.round((width - ctx.measureText(text).width) / 2);
+                        textY = (height / 2) - 40;
+
+                        ctx.fillText(text, textX, textY);
+                        ctx.save();
+                    }
+                }]
+        });
+
+        function clickHandler(click) {
+            const points = outcomeChart.getElementsAtEventForMode(click, 'nearest', {intersect: true}, true);
+            if (points.length) {
+                const firstPoint = points[0];
+                window.open(outcomeDetailsReports[firstPoint.index].link, "_self")
+
+            }
+        }
+        outcomeChartCtx.onclick = clickHandler;
+    </script>
+    <!-- END PIE CHART -->
+
+    <!-- SUMMARY BAR CHART -->
+    <script>
+
+        // The Severity bar chart
+        const severityChartCtx = document.getElementById('severityChart');
+
+        // Options define for display value on top of bars
+
+        const severityDetailsReports = [
+            { title: 'Passing Scenarios', link: "801016a5dfad5dadcf39ea02ed9419a3e82c3951c44404038a2bc0be950ee1b8.html" },
+            { title: 'Pending Scenarios', link: "7a730caf6eab5113f464cc7cf923943e79b33bd49fd53c379e5159626c816510.html" },
+            { title: 'Ignored Scenarios', link: "5a5fee99f974bc4a97323d8670308f5226fde5924bce7c8b25f9e130c73e3c7c.html" },
+            { title: 'Skipped Scenarios', link: "485ff8153a49d23c5253df8ae1535f4b8871caf169ffa56b82a605bd0f8797b0.html" },
+            { title: 'Aborted Scenarios',  link: "42b353ae6c69c3070b527039591b2a3a232cb3b0ff7e0ce8c316b4aad5489db6.html"},
+            { title: 'Failed Scenarios', link: "34c14e630476486c67d947ef250bed2ac5199bbef9c0ae7c796c6b0bf0017fc8.html"  },
+            { title: 'Broken Scenarios', link: "63e3fa9576b9f809306412c870cffc58a82755d212b319e6c92ad85752bf5852.html"    },
+            { title: 'Compromised Scenarios',  link: "60e074e7d5d7c937bfed8520d9e8f7d10657241896fb46a60b05f95ca4b42d45.html" },
+        ]
+        const severityData = {
+            labels: ['Passing', 'Pending', 'Ignored', 'Skipped', 'Aborted', 'Failed', 'Broken', 'Compromised'],
+            datasets: [
+                {
+                    label: 'Automated',
+                    data: [29,0,0,0,0,0,0,0],
+                    backgroundColor: ['rgba(153,204,51,0.5)','rgba(165, 199, 238, 0.5)','rgba(168, 168, 168, 0.5)','rgba(238, 224, 152, 0.75)','rgba(255, 153, 102, 0.5)','rgba(255, 22, 49, 0.5)','rgba(255, 97, 8, 0.5)','rgba(255, 104, 255, 0.5)','rgba(83, 50, 168, 0.5)'],
+                    borderColor: ['rgba(153,204,51,1)','rgba(165, 199, 238, 1)','rgba(168, 168, 168, 1)','rgba(238, 224, 152, 1)','rgba(255, 153, 102, 1)','rgba(255, 22, 49, 1)','rgba(255, 97, 8, 1)','rgba(255, 104, 255, 1)','rgba(83, 50, 168, 1)'],
+                    borderWidth: 1
+                },
+                {
+                    label: 'Manual',
+                    data: [0,0,0,0,0,0,0,0],
+                    backgroundColor: ['rgba(153,204,51,0.25)','rgba(165, 199, 238, 0.25)','rgba(168, 168, 168, 0.25)','rgba(238, 224, 152, 0.375)','rgba(255, 153, 102, 0.25)','rgba(255, 22, 49, 0.25)','rgba(255, 97, 8, 0.25)','rgba(255, 104, 255, 0.25)','rgba(83, 50, 168, 0.25)'],
+                    borderColor: ['rgba(153,204,51,1)','rgba(165, 199, 238, 1)','rgba(168, 168, 168, 1)','rgba(238, 224, 152, 1)','rgba(255, 153, 102, 1)','rgba(255, 22, 49, 1)','rgba(255, 97, 8, 1)','rgba(255, 104, 255, 1)','rgba(83, 50, 168, 1)'],
+                    borderWidth: 1
+                },
+
+            ]
+        }
+        const severityOptions = {
+            responsive: true,
+            skipNull: true,
+            scales: {
+                x: {
+                    stacked: true,
+                },
+                y: {
+                    stacked: true,
+                }
+            },
+            plugins: {
+                // Change options for ALL labels of THIS CHART
+                datalabels: {
+                    color: '#444444',
+                    'font.weight': 'bold',
+                    formatter: (value, ctx) => {
+                        if (value === 0) {
+                            return '';
+                        } else {
+                            return value;
+                        }
+                    },
+                }
+            }
+        }
+        const severityChart = new Chart(severityChartCtx, {
+            type: 'bar',
+            data: severityData,
+            options: severityOptions
+        });
+
+        function clickHandler(click) {
+            const points = severityChart.getElementsAtEventForMode(click, 'nearest', {intersect: true}, true);
+            if (points.length) {
+                const firstPoint = points[0];
+                window.open(severityDetailsReports[firstPoint.index].link, "_self")
+
+            }
+        }
+        severityChartCtx.onclick = clickHandler;
+    </script>
+    <!-- END SUMMARY CHART -->
+
+    <!-- DURATION CHART -->
+    <script>
+
+        // Options define for display value on top of bars
+        const durationDetailsReports = [
+                {title: "Under 1 second", link: "8dd4dbf44bcb952a07a0336f4832edaa2ff96576dcb2b20782c53d8fef13bfe5.html"},
+                {title: "1 to 10 seconds", link: "28a2f443cc4a6bbc3ff986405a6ed3852f981c0cc0469295423d7d54c52a91de.html"},
+                {title: "10 to 30 seconds", link: "05c11eb7ca5b6145844e52db2de5566eb474a8b6727d00df9910d3c406f31b96.html"},
+                {title: "30 to 60 seconds", link: "1283c9ff4cb05dc67a9bb7fc80c814d1c2254ed4205b886992ade6e3e1e67b9a.html"},
+                {title: "1 to 2 minutes", link: "f4af4f295d57992a6707643aa82a7547cd7346383969430fcd37bb57d5a08e23.html"},
+                {title: "2 to 5 minutes", link: "8f82dc52b67f8159af3152d18a5638069cc0f94232175cd8f3a0ade52ecf470d.html"},
+                {title: "5 to 10 minutes", link: "426fedade7326f074919e51856426a441b97dd6b0b3cd4ded44f4d66233fab73.html"},
+                {title: "10 minutes or over", link: "ed090b045b5c9b071f8961d08b34d2bb0096396dd017bf0207605ce0eb7a9d87.html"},
+        ]
+        // The Severity bar chart
+        const durationChartCtx = document.getElementById('durationChart');
+
+        // Options define for display value on top of bars
+
+        const durationData = {
+            labels: ['Under 1 second','1 to 10 seconds','10 to 30 seconds','30 to 60 seconds','1 to 2 minutes','2 to 5 minutes','5 to 10 minutes','10 minutes or over'],
+            datasets: [{
+                label: 'Number of tests per duration',
+                fill: false,
+                data: ['0','26','3','0','0','0','0','0'],
+                backgroundColor: 'rgba(83, 146, 255,0.5)',
+                borderColor: 'rgba(83, 146, 255, 1)',
+            }]
+        }
+        const durationOptions = {
+            responsive: true,
+            plugins: {
+                // Change options for ALL labels of THIS CHART
+                datalabels: {
+                    color: '#444444',
+                    'font.weight': 'bold',
+                    formatter: (value, ctx) => {
+                        if (value > 0) {
+                            return value;
+                        } else {
+                            return '';
+                        }
+                    },
+                },
+                tooltip: {
+                    enabled: true,
+                    usePointStyle: true,
+                    callbacks: {
+                        label: (data) => {
+                            return data.parsed.y + ' tests'
+                        }
+                    },
+                },
+            },
+        }
+
+        const durationChart = new Chart(durationChartCtx, {
+            type: 'bar',
+            data: durationData,
+            options: durationOptions
+        });
+
+        function durationClickHandler(click) {
+            const points = durationChart.getElementsAtEventForMode(click, 'nearest', {intersect: true}, true);
+            if (points.length) {
+                const firstPoint = points[0];
+                window.open(durationDetailsReports[firstPoint.index].link, "_self")
+
+            }
+        }
+
+        durationChartCtx.onclick = durationClickHandler;
+    </script>
+    <!-- END DURATION CHART -->
+
+
+</body>
+</html>

@@ -1,0 +1,421 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>Screenshots</title>
+
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="57x57" href="apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff"><link rel="stylesheet" href="bootstrap-icons/bootstrap-icons.css">
+<!-- JQuery -->
+<script type="text/javascript" src="scripts/jquery-3.7.1.min.js"></script><!-- Required Stylesheets -->
+<link href="bootstrap-treeview/dist/bootstrap-treeview.min.css" rel="stylesheet">
+
+<!-- Required Javascript -->
+<script src="bootstrap-treeview/dist/bootstrap-treeview.min.js"></script><!-- DataTables -->
+<link type="text/css" href="datatables/2.3.1/datatables.min.css" rel="stylesheet" />
+<script type="text/javascript" src="datatables/2.3.1/datatables.min.js"></script>
+<script type="text/javascript" src="datatables/2.3.1/time-elapsed-dhms.js"></script>
+
+<link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<script src="bootstrap/js/bootstrap.min.js"></script>
+
+
+<script>
+    jQuery.fn.dataTable.ext.type.order['time-elapsed-dhms-pre'] = function(data) {
+
+        var matches = data.match(/^(\d+(?:\.\d+)?)\s*([a-z]+)/i);
+        var multipliers = {
+            ms: 1,
+            s: 1000,
+            m: 60000,
+            h: 3600000,
+            d: 86400000
+        };
+
+        if (matches) {
+            var multiplier = multipliers[matches[2].toLowerCase()];
+            return parseFloat(matches[1]) * multiplier;
+        } else {
+            return -1;
+        };
+    };
+</script>
+<link rel="stylesheet" href="css/core.css"/>
+<link rel="stylesheet" href="css/link.css"/>
+<link type="text/css" media="screen" href="css/screen.css" rel="Stylesheet"/>
+<!--CHART.JS-->
+<script src="chartjs/chart.js"></script>
+<script src="chartjs/chartjs-plugin-datalabels@2.0.0.min.js"></script>
+<script src="chartjs/patternomaly.min.js"></script>
+<script>
+    // Register the plugin to all charts:
+    Chart.register(ChartDataLabels);
+</script>
+
+    <!-- Swiper.js local styles and script -->
+    <link rel="stylesheet" href="swiper/swiper-bundle.min.css" />
+    <script src="swiper/swiper-bundle.min.js"></script>
+
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const startIndex = parseInt(urlParams.get("screenshot")) || 0;
+
+            new Swiper('.swiper', {
+                initialSlide: startIndex,
+                effect: 'fade',
+                speed: 200,
+                pagination: {
+                    el: ".swiper-pagination",
+                    clickable: true,
+                    renderBullet: function (index, className) {
+                        return '<span class="' + className + '">' + (index + 1) + "</span>";
+                    },
+                    dynamicBullets: true,
+                    dynamicMainBullets: 3  // Shows 3 main bullets + 2 smaller ones on sides
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev'
+                },
+                keyboard: {
+                    enabled: true,
+                    onlyInViewport: true
+                }
+            });
+        });
+    </script>
+
+    <style>
+        .swiper {
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+        .swiper-slide img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .swiper-slide img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .swiper-pagination-bullet {
+            width: 20px;
+            height: 20px;
+            text-align: center;
+            line-height: 20px;
+            font-size: 12px;
+            color: #000;
+            opacity: 1;
+            background: lightgrey;
+        }
+
+        .swiper-pagination-bullet-active {
+            color: #fff;
+            background: #007aff;
+        }
+    </style>
+</head>
+
+<body>
+<div id="topheader">
+    <div id="topbanner">
+        <div id="logo"><a href="index.html"><img src="images/serenity-logo.png" border="0"/></a></div>
+        <div id="projectname-banner" style="float:right">
+            <span class="projectname">
+                <span class="projecttitle">Serenity BDD Report</span>
+                <span class="projectsubtitle"></span>
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="middlecontent">
+    <div id="contenttop">
+        <div class="middlebg">
+            <span class="breadcrumbs">
+                <a href="index.html">Home</a>
+                > <span class="truncate-40"><a
+                    href="efe467326cdd081cd0618e5947854946e4a40c59c8fe2c6c7d9df221672b4fd7.html">Discount Config</a></span>
+                > <span class="truncate-60"><a
+                    href="eafea2f413f353145417adcb890888f40174efe14c5138cd5e5d9946bdcd491b.html">Administrador configura el tope m&iacute;nimo permitido </a></span>
+                > Screenshots
+            </span>
+        </div>
+        <div class="rightbg"></div>
+    </div>
+
+    <div class="clr"></div>
+
+    <!--/* starts second table*/-->
+<div>
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="active">
+            <a href="#"><i class="bi bi-journal-check"></i> Overall Test Results</a>
+        </li>
+        <li >
+            <a href="capabilities.html"><i class="bi bi-journal-text"></i> Requirements</a>
+        </li>
+        <li >
+            <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
+        </li>
+    </ul>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 09-04-2026 05:25</span>
+    <br style="clear:left"/>
+</div>
+
+    <div class="clr"></div>
+
+
+    <div id="contentbody">
+        <div class="titlebar">
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td>
+                            <div>
+                                <h3 class="discreet-story-header">
+                                    <i class="fs-2 bi bi-chat-left-quote large-icon"></i>
+                                    <span class="story-header-title">Configuración De Tope Y Prioridades De Descuento (HU-09) </span>
+                                    <span class="badge tag-badge" style="">Feature</span>
+                                </h3>
+
+                                <div class="discreet-requirement-narrative-title">
+                                Como administrador de lealtad<br />
+Quiero configurar el tope máximo de descuento y asignar prioridades a los tipos de regla<br />
+Para controlar el motor de descuentos cuando haya concurrencia entre reglas
+                                </div>
+                            </div>
+
+                        </td>
+                        <td valign="top" align="right">
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="384b3c264d820c3ab8fb86ce45dae25a1eb4d59307924bf746202754e11c82f1.html">Discount-Config
+                                </a>
+                                </span>
+                            </p>
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="9f3f885433cd7d7317cb081b54e5f8701370a1d66abed00ae73439944654681c.html">TC-011
+                                </a>
+                                </span>
+                            </p>
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="6c5512236937b92cd7a296b24edb966c2bd94be46b8910f8b129a42d6150eb25.html">1 To 10 Seconds
+                                        (Duration)
+                                </a>
+                                </span>
+                            </p>
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="5dcf6f8ec8aa4f77556786f22371789674ee8039b9050286174a8ee9fc6aaf9a.html">HU-09
+                                </a>
+                                </span>
+                            </p>
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="abcfca2f02fb167fa8415a91b27aba35b87aa0769aa33566d29ae1c3031ade98.html">Medio
+                                </a>
+                                </span>
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td colspan="2" class="test-title-bar">
+                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon fa-2x' title='SUCCESS'></i></a></span>
+                            <span class="test-case-title">
+                                <span class="success-color">Administrador configura el tope m&iacute;nimo permitido
+                                    <span class="related-issue-title"></span>
+                                </span>
+                            </span>
+
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="clr"></div>
+
+
+    <div id="beforetable"></div>
+    <div id="contenttilttle">
+    <!-- Swiper Carousel -->
+    <div class="swiper">
+        <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <img src="1639f00c055495f4c1ef94fba526d2397a974f3eb0483989cb49219787b16f0d.png" title=" Given el administrador configura un tope de descuento con el valor m&iacute;nimo permitido" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1639f00c055495f4c1ef94fba526d2397a974f3eb0483989cb49219787b16f0d.png" title=" el administrador inicia sesi&oacute;n como admin y navega a settings" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1639f00c055495f4c1ef94fba526d2397a974f3eb0483989cb49219787b16f0d.png" title=" el administrador abre la aplicaci&oacute;n en http://localhost:3000" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1639f00c055495f4c1ef94fba526d2397a974f3eb0483989cb49219787b16f0d.png" title=" el administrador opens the browser at http://localhost:3000" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="55307cba8bdb6d685fe829b39b23d298576c90f5aa22849346ff390261257e28.png" title=" el administrador opens the browser at http://localhost:3000 (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="55307cba8bdb6d685fe829b39b23d298576c90f5aa22849346ff390261257e28.png" title=" el administrador abre la aplicaci&oacute;n en http://localhost:3000 (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="55307cba8bdb6d685fe829b39b23d298576c90f5aa22849346ff390261257e28.png" title=" el administrador limpia la sesi&oacute;n del navegador" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="073b094add6ac7f23851ec90c91aad1cffbd77a286660a298059c4c3c73cfba8.png" title=" el administrador limpia la sesi&oacute;n del navegador (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="073b094add6ac7f23851ec90c91aad1cffbd77a286660a298059c4c3c73cfba8.png" title=" el administrador abre la aplicaci&oacute;n en http://localhost:3000" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="073b094add6ac7f23851ec90c91aad1cffbd77a286660a298059c4c3c73cfba8.png" title=" el administrador opens the browser at http://localhost:3000" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ffab08d6069339c21a4c38efadcc8adc21d5cbc72fb86874942d6dfe4336c2b7.png" title=" el administrador opens the browser at http://localhost:3000 (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ffab08d6069339c21a4c38efadcc8adc21d5cbc72fb86874942d6dfe4336c2b7.png" title=" el administrador abre la aplicaci&oacute;n en http://localhost:3000 (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ffab08d6069339c21a4c38efadcc8adc21d5cbc72fb86874942d6dfe4336c2b7.png" title=" el administrador inicia sesi&oacute;n como admin" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="ffab08d6069339c21a4c38efadcc8adc21d5cbc72fb86874942d6dfe4336c2b7.png" title=" el administrador enters 'admin' into campo usuario" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="2b55af75a58dda32c78ca754bc2975c77e9aef973e85fea7b4a023a029917dae.png" title=" el administrador enters 'admin' into campo usuario (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="2b55af75a58dda32c78ca754bc2975c77e9aef973e85fea7b4a023a029917dae.png" title=" el administrador enters 'admin123' into campo contrase&ntilde;a" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="dee26bada9759b9e0f0279a728cb0f694178f718faa10e6a0b992e6c1292c601.png" title=" el administrador enters 'admin123' into campo contrase&ntilde;a (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="dee26bada9759b9e0f0279a728cb0f694178f718faa10e6a0b992e6c1292c601.png" title=" el administrador clicks on bot&oacute;n Sign In" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="cbff79dd2214fb868792821f1b064edaee6d20827f1437b9f40362de6739b9c5.png" title=" el administrador clicks on bot&oacute;n Sign In (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="cbff79dd2214fb868792821f1b064edaee6d20827f1437b9f40362de6739b9c5.png" title=" el administrador inicia sesi&oacute;n como admin (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="61ec44a0ada405f38da663834405e2310dccb55d37be3d3950701d8265e7d9b2.png" title=" el administrador navega a la secci&oacute;n settings" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="a00c188494cbd4681d4a138faaad9c14b535ab1c5ecfaaf5be1f981bb422c324.png" title=" el administrador clicks on enlace navegaci&oacute;n Settings" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="a824056aa668039892aa5aae9cd85d3fc687cdb11f89a3233130fa84a1057450.png" title=" el administrador clicks on enlace navegaci&oacute;n Settings (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="a824056aa668039892aa5aae9cd85d3fc687cdb11f89a3233130fa84a1057450.png" title=" el administrador navega a la secci&oacute;n settings (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="c2c789d911f02e26d8a1af27d18244aff4ee211c147f47f056a7899e0b48fb9c.png" title=" el administrador inicia sesi&oacute;n como admin y navega a settings (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="c2c789d911f02e26d8a1af27d18244aff4ee211c147f47f056a7899e0b48fb9c.png" title=" Given el administrador configura un tope de descuento con el valor m&iacute;nimo permitido (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="c2c789d911f02e26d8a1af27d18244aff4ee211c147f47f056a7899e0b48fb9c.png" title=" When guarda la configuraci&oacute;n con ese valor" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="c2c789d911f02e26d8a1af27d18244aff4ee211c147f47f056a7899e0b48fb9c.png" title=" el administrador guarda configuraci&oacute;n de descuento: tipo=PERCENTAGE tope=1 moneda=USD redondeo=ROUND_HALF_UP" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="c2c789d911f02e26d8a1af27d18244aff4ee211c147f47f056a7899e0b48fb9c.png" title=" el administrador selects PERCENTAGE in selector Cap Type" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="960900e74c6da3ca0d5740c06a9a5e1dbf934aaa83a537cb8bbdf539591103ee.png" title=" el administrador clears field campo Max Percentage/Amount" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="960900e74c6da3ca0d5740c06a9a5e1dbf934aaa83a537cb8bbdf539591103ee.png" title=" el administrador enters '1' into campo Max Percentage/Amount" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="5ba5c94b3df520ce90a54d6c5475dda42ea76caad02f6cb213f70194ce943a6e.png" title=" el administrador enters '1' into campo Max Percentage/Amount (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="5ba5c94b3df520ce90a54d6c5475dda42ea76caad02f6cb213f70194ce943a6e.png" title=" el administrador clears field campo Currency" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="3b66b9068fcaa3ff9a9eaccab8ed1c8eebcdaded7209ab6726dffa1ff178f738.png" title=" el administrador clears field campo Currency (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="3b66b9068fcaa3ff9a9eaccab8ed1c8eebcdaded7209ab6726dffa1ff178f738.png" title=" el administrador enters 'USD' into campo Currency" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="65c3469da52b75700ec6574b6cc511b954acd50b339fe603e233f7328cbbead1.png" title=" el administrador enters 'USD' into campo Currency (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="65c3469da52b75700ec6574b6cc511b954acd50b339fe603e233f7328cbbead1.png" title=" el administrador selects ROUND_HALF_UP in selector Rounding Rule" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="65c3469da52b75700ec6574b6cc511b954acd50b339fe603e233f7328cbbead1.png" title=" el administrador clicks on bot&oacute;n Save Configuration" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="c5ecd45de65610d6504ef4bc5d5cf897b7cae967d12c6632282191b65d1fcc64.png" title=" el administrador clicks on bot&oacute;n Save Configuration (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="c5ecd45de65610d6504ef4bc5d5cf897b7cae967d12c6632282191b65d1fcc64.png" title=" el administrador guarda configuraci&oacute;n de descuento: tipo=PERCENTAGE tope=1 moneda=USD redondeo=ROUND_HALF_UP (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="c5ecd45de65610d6504ef4bc5d5cf897b7cae967d12c6632282191b65d1fcc64.png" title=" When guarda la configuraci&oacute;n con ese valor (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1383c8b1a90053cd4ec028ba46b8009d290d1c1c4225c5173fc1f783667d76be.png" title=" Then el sistema lo acepta y registra la configuraci&oacute;n correctamente" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="1383c8b1a90053cd4ec028ba46b8009d290d1c1c4225c5173fc1f783667d76be.png" title=" el administrador should see t&iacute;tulo Discount Configuration that is displayed" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="7633f13508609bd4a94811214da261331c5909cbf7ec4bb24dbce2ccecbe994f.png" title=" el administrador should see t&iacute;tulo Discount Configuration that is displayed (completed)" width="0" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="7633f13508609bd4a94811214da261331c5909cbf7ec4bb24dbce2ccecbe994f.png" title=" Then el sistema lo acepta y registra la configuración correctamente (completed): <span class='success-color'>SUCCESS</span>" width="0" />
+                </div>
+        </div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-pagination"></div>
+    </div>
+</div>
+<div id="beforefooter"></div>
+<div id="bottomfooter">
+    <span class="version">Serenity BDD version 5.3.3</span>
+</div>
+</body>
+</html>

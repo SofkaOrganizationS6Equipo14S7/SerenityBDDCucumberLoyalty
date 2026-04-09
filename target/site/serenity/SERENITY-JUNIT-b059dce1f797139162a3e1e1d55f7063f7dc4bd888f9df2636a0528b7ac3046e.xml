@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="0" name="Gestión de usuarios por STORE_ADMIN (HU-03)" skipped="0" tests="1" time="5.36" timestamp="2026-04-09 05:27:22"><testcase name="STORE_ADMIN consulta el listado de usuarios de una tienda sin usuarios"/></testsuite>
